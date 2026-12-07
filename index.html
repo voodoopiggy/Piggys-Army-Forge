@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- VERSION 43 · TEXT + WARSROLL PDF EXPORT -->
+<!-- VERSION 71 · FACTION CATALOGUE ISOLATION -->
 <!-- Piggy's Army Forge · Version 23: Stormcast base sizes added -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piggy’s Army Forge — Version 41</title>
+<title>Piggy’s Army Forge — Version 69</title>
 <style>
 :root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#343842;--text:#eee9df;--muted:#aaa59b;--gold:#c9a45b;--gold2:#ecd49a;--red:#9e4545;--green:#779b79}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252832 0,#101114 55%);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
@@ -41,6 +41,7 @@ h2{font-size:30px;font-weight:normal;margin:8px 0 6px}p.sub{color:var(--muted);m
 .status-unit small{display:block;color:var(--muted);font:11px Arial,sans-serif;margin-top:5px}
 .status-controls{display:flex;gap:8px;align-items:center}
 .status-controls select,.status-controls input{width:100%;min-width:0;background:#111318;border:1px solid var(--line);padding:10px;color:var(--text)}
+.status-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;width:100%;align-items:center}.status-chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.status-chip{display:inline-flex;align-items:center;gap:6px;background:#263d32;border:1px solid #4d8d68;color:#c3ebce;padding:5px 8px;font:11px Arial,sans-serif}.status-chip button{border:0;background:transparent;color:inherit;padding:0 2px;font-size:15px;cursor:pointer}
 .control-score{width:90px!important;flex:0 0 90px}
 .review-summary{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font:12px Arial,sans-serif;margin:15px 0}
 @media(max-width:720px){.status-unit{grid-template-columns:1fr}.status-controls{flex-wrap:wrap}.addrow{grid-template-columns:1fr 1fr}.check-fields{min-width:0}}
@@ -137,7 +138,117 @@ h2{font-size:30px;font-weight:normal;margin:8px 0 6px}p.sub{color:var(--muted);m
 .nr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.nr-stat{background:#20232a;border:1px solid var(--line);padding:12px}.nr-stat span{display:block;color:var(--muted);font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}.nr-stat strong{display:block;font-size:22px;color:var(--gold2);font-weight:normal}.nr-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.nr-tag{border:1px solid #6c5b3e;color:var(--gold2);padding:4px 8px;font:10px Arial,sans-serif}.nr-regiment{border:1px solid var(--line);margin:14px 0;background:#17191e}.nr-regiment-head{padding:12px;background:#bba875;color:#17130b;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.nr-regiment-head input{min-width:220px;max-width:420px;width:55%;padding:8px;border:1px solid #6b5b3d;background:#f3ead5;color:#17130b}.nr-battle-unit{padding:14px;border-top:1px solid var(--line)}.nr-unit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:14px}.nr-profile{width:100%;border-collapse:collapse;font:12px Arial,sans-serif;margin:8px 0}.nr-profile td{padding:5px 7px;border-bottom:1px solid var(--line)}.nr-profile td:first-child{color:var(--muted);width:35%}.nr-detail{border-left:2px solid #806b45;background:#20232a;padding:7px 10px;margin:7px 0;font:12px/1.5 Arial,sans-serif}.nr-controls{background:#111318;padding:11px;border:1px solid var(--line)}.nr-controls label{display:block;color:var(--muted);font:10px Arial,sans-serif;margin:9px 0 4px;text-transform:uppercase}.nr-controls select,.nr-controls input{width:100%;padding:8px;background:#20232a;border:1px solid var(--line);color:var(--text)}.nr-control-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nr-control-row button{padding:6px 10px}.nr-status-chip{display:inline-flex;align-items:center;gap:5px;background:#263d32;border:1px solid #4d8d68;color:#a8e6bd;padding:4px 7px;margin:4px 4px 0 0;font:11px Arial,sans-serif}.nr-status-chip button{border:0;background:transparent;color:inherit;padding:0 2px}.nr-empty{color:var(--muted);padding:12px;font:12px Arial,sans-serif}
 @media(max-width:760px){.nr-stats{grid-template-columns:repeat(2,1fr)}.nr-unit-grid{grid-template-columns:1fr}.nr-controls{order:-1}.nr-regiment-head input{width:100%;max-width:none}}
 
-</style>
+
+.confirmed-terrain{padding:14px;background:#202630;border:1px solid #4a5360;border-radius:9px}
+.terrain-confirmed-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--gold2);font-size:15px}
+.terrain-confirmed-head strong{white-space:nowrap}
+.terrain-stats{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0;padding:9px;background:#171c23;border-radius:6px}
+.terrain-abilities{margin-top:12px}
+.terrain-ability{margin-top:8px;padding:10px 12px;background:#171c23;border:1px solid #394554;border-left:3px solid #a77d3c;border-radius:6px}
+.terrain-ability p{margin:6px 0 0;line-height:1.5;white-space:pre-wrap}
+.terrain-ability small{color:var(--muted)}
+
+.army-reference-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.army-reference-buttons button{min-height:42px;padding:9px 8px;border:1px solid #9a7438;border-radius:5px;background:#171a20;color:#e5c17b;font-weight:700;font-size:11px;letter-spacing:.04em;cursor:pointer}
+.army-reference-buttons button:hover{background:#2a251b}
+.army-reference-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.58);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.army-reference-overlay.open{opacity:1;visibility:visible}
+.army-reference-drawer{position:absolute;right:0;top:0;height:100%;width:min(540px,92vw);background:#171b22;border-left:1px solid #9a7438;box-shadow:-12px 0 35px rgba(0,0,0,.45);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s}
+.army-reference-overlay.open .army-reference-drawer{transform:translateX(0)}
+.army-reference-drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #39414c}
+.army-reference-drawer-head h2{margin:4px 0 0;font-size:22px;color:#f0d49a}
+.army-reference-drawer-head button{width:38px;height:38px;border:1px solid #69717d;background:#242a33;color:#fff;border-radius:5px;font-size:26px;cursor:pointer}
+.army-reference-content{overflow:auto;padding:18px 20px 30px;line-height:1.55}
+.army-reference-item{padding:13px;margin:0 0 12px;background:#202630;border:1px solid #414b59;border-left:3px solid #a77d3c;border-radius:6px}
+.army-reference-item h3{margin:0 0 6px;color:#f0d49a;font-size:16px}
+.army-reference-item h4{margin:10px 0 4px;color:#e4c17d;font-size:13px}
+.army-reference-item p{margin:5px 0;white-space:pre-wrap}
+.army-reference-meta{font-size:11px;color:#b5bdc8;margin-bottom:6px}
+.army-reference-empty{padding:14px;background:#202630;border:1px dashed #596372;border-radius:6px;color:#c3cbd5}
+@media(max-width:760px){.army-reference-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.army-reference-buttons button:last-child{grid-column:span 2}}
+
+.lumineth-rune-tracker{margin:14px 0;padding:15px;background:#1a2028;border:1px solid #9a7438;border-radius:9px}
+.rune-tracker-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rune-tracker-heading h3{margin:4px 0;color:#f0d49a;font-size:19px}
+.rune-round-card{margin-top:12px;padding:12px;background:#202630;border:1px solid #414b59;border-radius:7px}
+.rune-round-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rune-round-top strong{color:#f0d49a}
+.rune-round-card select{width:100%;padding:9px;background:#11161d;color:#fff;border:1px solid #596372;border-radius:5px}
+.rune-target-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px;margin-top:10px}
+.rune-target-option{display:flex;align-items:center;gap:8px;padding:7px;background:#171c23;border-radius:5px;font-size:13px}
+.rune-target-option input{accent-color:#c49a55}
+.rune-round-note{font-size:12px;color:#c2cad4;margin-top:8px}
+.rune-tracker-summary{margin-top:16px;padding-top:12px;border-top:1px solid #48515d}
+.rune-tracker-summary h4{margin:0 0 10px;color:#f0d49a}
+.rune-unit-effect{margin:8px 0;padding:10px;background:#171c23;border-left:3px solid #a77d3c;border-radius:5px}
+.rune-unit-effect strong{display:block;color:#f0d49a;margin-bottom:5px}
+.rune-unit-effect p{margin:4px 0;font-size:13px;line-height:1.45}
+@media(max-width:650px){.rune-tracker-heading{align-items:flex-start;flex-direction:column}}
+
+.rune-active-summary{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 4px;padding:10px;background:#151a20;border:1px solid #414b59;border-radius:6px}
+.rune-active-summary-label{width:100%;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#bfc8d3}
+.rune-active-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;background:#2b251b;border:1px solid #9a7438;border-radius:20px;color:#f0d49a;font-size:12px}
+.rune-active-chip small{color:#d1c4a9}
+.rune-active-empty{font-size:12px;color:#aeb8c5}
+.rune-round-card{padding:0;overflow:hidden}
+.rune-round-card>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;cursor:pointer;list-style:none;background:#252c36}
+.rune-round-card>summary::-webkit-details-marker{display:none}
+.rune-round-card>summary:after{content:"＋";color:#e5c17b;font-size:18px}
+.rune-round-card[open]>summary:after{content:"−"}
+.rune-round-card>summary strong{color:#f0d49a}
+.rune-round-card .rune-round-body{padding:12px}
+.rune-round-card .rune-round-body select{margin-top:2px}
+
+.weapon-profile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.weapon-roll-trigger{padding:6px 10px;border:1px solid #a77d3c;border-radius:4px;background:#171c23;color:#f0d49a;font-size:10px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.weapon-roll-trigger:hover{background:#302719}
+.weapon-dice-overlay{position:fixed;inset:0;z-index:11000;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px}
+.weapon-dice-overlay.open{display:flex}
+.weapon-dice-panel{width:min(620px,96vw);max-height:92vh;display:flex;flex-direction:column;background:#171b22;border:1px solid #9a7438;border-radius:10px;box-shadow:0 18px 55px rgba(0,0,0,.55)}
+.weapon-dice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:17px 19px;border-bottom:1px solid #39414c}
+.weapon-dice-head h2{margin:3px 0;color:#f0d49a;font-size:21px}.weapon-dice-head p{margin:4px 0 0;color:#c0c8d2;font-size:12px}
+.weapon-dice-head button{width:36px;height:36px;border:1px solid #69717d;background:#242a33;color:#fff;border-radius:5px;font-size:24px;cursor:pointer}
+.weapon-dice-body{padding:16px 19px 20px;overflow:auto}
+.weapon-dice-profile,.weapon-dice-modifiers,.weapon-dice-stage{padding:12px;margin-bottom:12px;background:#202630;border:1px solid #414b59;border-radius:7px}
+.weapon-dice-profile strong,.weapon-dice-stage h3{color:#f0d49a}.weapon-dice-profile p,.weapon-dice-stage p{margin:5px 0;font-size:13px;line-height:1.5}
+.weapon-dice-stage h3{margin:0 0 7px;font-size:16px}.weapon-dice-stage button{margin-top:6px}.weapon-dice-stage button:disabled{opacity:.4;cursor:not-allowed}
+.weapon-dice-results{margin-top:10px;font-size:13px;line-height:1.6}
+.weapon-die{display:inline-flex;min-width:29px;height:29px;align-items:center;justify-content:center;margin:3px;padding:3px 6px;background:#11161d;border:1px solid #596372;border-radius:5px;font-weight:700}
+.weapon-die.success{border-color:#5b9b71;color:#a9e3b9}.weapon-die.fail{border-color:#a65b5b;color:#f0aaaa}.weapon-die small{font-size:10px;font-weight:400;color:#c5cbd3}
+.weapon-dice-modifiers{font-size:12px;color:#cbd2dc}.weapon-dice-modifiers strong{color:#f0d49a}
+
+.weapon-die.rolling{color:transparent!important;border-color:#c49a55;background:linear-gradient(135deg,#333b48,#11161d);animation:dice-tumble .82s cubic-bezier(.2,.8,.25,1) both;animation-delay:var(--die-delay,0ms)}
+.weapon-die.rolling:after{content:"⚄";color:#f0d49a;font-size:19px;animation:dice-face .82s ease both;animation-delay:var(--die-delay,0ms)}
+.weapon-die.failed-score{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#ef7777;opacity:.72}
+@keyframes dice-tumble{0%{transform:translateY(-34px) rotate(-160deg) scale(.65);filter:blur(2px)}35%{transform:translateY(7px) rotate(100deg) scale(1.12);filter:blur(1px)}65%{transform:translateY(-4px) rotate(245deg) scale(.96);filter:blur(.4px)}100%{transform:translateY(0) rotate(360deg) scale(1);filter:none}}
+@keyframes dice-face{0%,70%{opacity:.15;transform:scale(.5) rotate(-90deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.weapon-die.rolling,.weapon-die.rolling:after{animation-duration:1ms;animation-delay:0ms}}
+
+.universal-command-group{margin:0 0 12px;border:1px solid #806c32;border-radius:8px;overflow:hidden;background:#202630}
+.universal-command-group>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#9b872b;color:#fff;font-weight:800;cursor:pointer;list-style:none}
+.universal-command-group>summary::-webkit-details-marker,.universal-command-card>summary::-webkit-details-marker{display:none}
+.universal-command-group>summary:after{content:"＋";font-size:18px;margin-left:8px}
+.universal-command-group[open]>summary:after{content:"−"}
+.universal-command-group>summary small{margin-left:auto;color:#fff;font-size:11px;font-weight:600;opacity:.9}
+.universal-command-list{padding:10px}
+.universal-command-card{margin:0 0 9px;border:1px solid #596372;border-radius:6px;overflow:hidden;background:#f7f6f1;color:#171717}
+.universal-command-card:last-child{margin-bottom:0}
+.universal-command-card>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#eeeae0;color:#171717;font-weight:800;cursor:pointer;list-style:none}
+.universal-command-card>summary:after{content:"＋";font-size:17px;color:#806c32}
+.universal-command-card[open]>summary:after{content:"−"}
+.universal-command-card>summary b{white-space:nowrap;color:#806c32}
+.universal-command-body{padding:13px 15px;background:#fff;color:#171717;line-height:1.65;border-top:1px solid #d8d5cc}
+.universal-command-body p{margin:0 0 12px}
+.universal-command-body p:last-child{margin-bottom:0}
+.universal-command-body ul{margin:5px 0 12px;padding-left:22px}
+.universal-command-body li{margin:6px 0}
+
+.weapon-die.critical-auto{border:2px solid #4c9f75;background:#173d2c;color:#c4f4d5}
+.weapon-die.critical-mortal{border:2px solid #bd6a42;background:#492719;color:#ffd2b9}
+.weapon-crit-label{display:block;font-size:9px;font-weight:800;letter-spacing:.03em;color:inherit}
+.weapon-resolution-line{padding:8px 10px;margin:7px 0;background:#151b23;border-left:3px solid #a77d3c;border-radius:4px}
+.weapon-resolution-line strong{color:#f0d49a}
+#dokAnointedPanel .anointed-card{border:1px solid var(--line);background:#171b22;padding:10px;margin:7px 0;border-radius:6px}#dokAnointedPanel .anointed-meta{font-size:11px;color:var(--muted);margin-top:4px}#dokAnointedPanel .anointed-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#dokAnointedPanel select{min-width:220px;background:#111318;color:var(--text);border:1px solid var(--line);padding:9px}#dokAnointedPanel .anointed-ability{border-left:3px solid #b8954b;padding:9px 11px;margin:7px 0;background:#20232a}#dokAnointedPanel .anointed-ability p{margin:5px 0 0;font-size:12px;line-height:1.45}#dokAnointedPanel .anointed-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.status-unit.is-destroyed{opacity:.55;border:1px dashed #b66b6b;background:rgba(130,45,45,.12)}.status-unit.is-destroyed strong{text-decoration:line-through}.status-unit.is-destroyed small{color:#d58b8b}</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style id="lumineth-regiment-restrictions">
 .regiment-eligibility{display:inline-block!important;margin-top:5px;padding:3px 7px;border-radius:4px;background:rgba(190,150,82,.12);border:1px solid rgba(190,150,82,.32);color:#dfc18b!important;font-size:10px!important;letter-spacing:.04em}
@@ -291,6 +402,11 @@ h2{font-size:30px;font-weight:normal;margin:8px 0 6px}p.sub{color:var(--muted);m
      <button class="primary" id="addRegiment" type="button">+ ADD REGIMENT</button>
      <p class="notice" id="regimentPrompt">Create a regiment, then add a Hero as its Regimental Leader. Once the leader is selected, you can add units to that regiment.</p>
     </section>
+    <section class="section" id="heroEnhancementsSection">
+     <div class="sectionhead"><h3>Hero Enhancements</h3><span class="count">ONE OF EACH PER ARMY</span></div>
+     <p class="notice">Choose one Heroic Trait and one Artefact of Power for your army. Both can be assigned to the same eligible Hero. Heroes with the UNIQUE keyword cannot receive either enhancement.</p>
+     <div id="heroEnhancementChoices"></div>
+    </section>
    </div>
    <aside>
     <section class="section summary">
@@ -325,12 +441,53 @@ h2{font-size:30px;font-weight:normal;margin:8px 0 6px}p.sub{color:var(--muted);m
   <section class="section">
    <div class="sectionhead"><h3>Selected units and statuses</h3><span class="tag">ARMY CONFIRMED</span></div>
    <div class="review-summary"><span id="confirmedPoints"></span><span id="confirmedUnitCount"></span><span id="confirmedFormation"></span></div>
+   <nav class="army-reference-buttons" aria-label="Army rules reference">
+    <button type="button" data-army-panel="traits">BATTLE TRAITS</button>
+    <button type="button" data-army-panel="formation">BATTLE FORMATION</button>
+    <button type="button" data-army-panel="heroic">HEROIC TRAITS</button>
+    <button type="button" data-army-panel="artefacts">ARTEFACTS OF POWER</button>
+    <button type="button" data-army-panel="lores">LORES</button>
+    <button type="button" data-army-panel="tactics">BATTLE TACTICS</button>
+    <button type="button" data-army-panel="commands">UNIVERSAL COMMANDS</button>
+   <button type="button" id="toggleDokAnointed">ANOINTED ABILITIES</button>
+   </nav>
    <p id="confirmedLores" class="notice" style="margin:10px 0;line-height:1.6"></p>
-   <p id="confirmedTerrain" class="notice" style="margin:4px 0"></p>
-   <p class="notice">Choose one status for each unit. Power Level is only available for units marked as both Hero and Wizard or Priest in the unit catalogue. Control Score Increase reveals a value box.</p>
-   <div id="confirmedUnits"></div>
+   <section id="luminethRuneTracker" class="lumineth-rune-tracker hidden">
+    <div class="rune-tracker-heading"><div><div class="eyebrow">Lumineth Realm-lords only</div><h3>Battle Scripture · Rune Tracker</h3></div><span class="tag">5 BATTLE ROUNDS</span></div>
+    <p class="notice">At the start of each battle round, depict one rune. Choose up to 2 friendly Lumineth units for that rune. Runes remain depicted for the rest of the battle, so their enhanced effects can become active when other runes are added.</p>
+    <div id="luminethRuneActiveSummary" class="rune-active-summary"></div>
+    <div id="luminethRuneRoundRows"></div>
+    <div class="rune-tracker-summary"><h4>Current rune effects on your units</h4><div id="luminethRuneUnitEffects"></div></div>
+   </section>
+   <div id="confirmedTerrain" class="notice confirmed-terrain" style="margin:10px 0"></div>
+   <p class="notice">Add as many status effects to each unit as required. Power Level is only available for units marked as both Hero and Wizard or Priest. Control Score Increase reveals a value box.</p>
+   <section id="dokAnointedPanel" class="section hidden">
+   <div class="sectionhead"><h3>Anointed Abilities</h3><span class="tag">DAUGHTERS OF KHAINE</span></div>
+   <p class="notice">Choose a non-UNIQUE Hero as Anointed Ritualist. When destroyed, confirm the loss and appoint a successor. EXALTED abilities accumulate and remain available to successors.</p>
+   <div id="dokAnointedCurrent"></div><div id="dokAnointedActions" class="status-controls"></div>
+   <h4>Active EXALTED abilities</h4><div id="dokAnointedAbilities"></div>
+   <h4>Succession history</h4><div id="dokAnointedHistory"></div>
   </section>
-  <div class="actions"><button class="secondary" id="backToBuilder">← BACK TO ROSTER</button><button class="primary" id="exportConfirmed">EXPORT ARMY ↓</button></div>
+  <div id="confirmedUnits"></div>
+  </section>
+  <div class="actions"><button class="secondary" id="backToBuilder">← BACK TO ROSTER</button><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="secondary" id="exportConfirmed">EXPORT ARMY ↓</button><button class="primary" id="exportConfirmedPdf">PDF WITH WARSCROLLS ↓</button></div></div>
+ </div>
+ <div id="weaponDiceOverlay" class="weapon-dice-overlay" aria-hidden="true">
+  <section class="weapon-dice-panel" role="dialog" aria-modal="true" aria-labelledby="weaponDiceTitle">
+   <div class="weapon-dice-head"><div><div class="eyebrow">Attack sequence</div><h2 id="weaponDiceTitle">Weapon dice roller</h2><p id="weaponDiceMeta"></p></div><button type="button" id="closeWeaponDice" aria-label="Close">×</button></div>
+   <div class="weapon-dice-body"><div class="weapon-dice-profile" id="weaponDiceProfile"></div><div class="weapon-dice-modifiers" id="weaponDiceModifiers"></div>
+    <div class="weapon-dice-stage"><h3>1 · Hit rolls</h3><p id="weaponHitInstruction"></p><button type="button" class="primary" id="rollHitDice">ROLL HITS</button><div id="weaponHitResults" class="weapon-dice-results"></div></div>
+    <div class="weapon-dice-stage"><h3>2 · Wound rolls</h3><p id="weaponWoundInstruction">Roll wounds after resolving the hit rolls.</p><button type="button" class="primary" id="rollWoundDice" disabled>ROLL WOUNDS</button><div id="weaponWoundResults" class="weapon-dice-results"></div></div>
+    <div class="weapon-dice-stage" id="weaponResolutionStage" hidden><h3>3 · Saves &amp; Mortal Damage</h3><div id="weaponResolutionResults" class="weapon-dice-results"></div></div>
+    <button type="button" class="secondary" id="resetWeaponDice">RESET ROLLS</button>
+   </div>
+  </section>
+ </div>
+ <div id="armyReferenceOverlay" class="army-reference-overlay" aria-hidden="true">
+  <aside class="army-reference-drawer" role="dialog" aria-modal="true" aria-labelledby="armyReferenceTitle">
+   <div class="army-reference-drawer-head"><div><div class="eyebrow">Army reference</div><h2 id="armyReferenceTitle">Army rules</h2></div><button type="button" id="closeArmyReference" aria-label="Close">×</button></div>
+   <div id="armyReferenceContent" class="army-reference-content"></div>
+  </aside>
  </div>
  <section id="newRecruitImportScreen" class="hidden" style="margin-top:18px">
   <div class="eyebrow">Battle roster · New Recruit import</div><h2>Import a New Recruit army</h2>
@@ -1273,7 +1430,7 @@ const factionTerrain={
  "Sons of Behemat":[]
 };
 
-let state={alliance:null,faction:null,formation:null,spellLore:null,prayerLore:null,manifestationLore:null,factionTerrain:null,points:2000,pointsChosen:false,units:[],regiments:[],activeRegimentId:null,pendingAddToRegimentId:null,regimentHeroPickerFor:null};
+let state={alliance:null,faction:null,formation:null,spellLore:null,prayerLore:null,manifestationLore:null,factionTerrain:null,points:2000,pointsChosen:false,units:[],regiments:[],activeRegimentId:null,pendingAddToRegimentId:null,regimentHeroPickerFor:null,luminethRuneRounds:[],heroicTraitName:null,heroicTraitHeroId:null,artefactName:null,artefactHeroId:null,dokAnointed:{currentHeroId:null,history:[],abilities:[]}};
 /*
  * VERSION 22 POINTS AUDIT — 10 November 2026
  * Stormcast Eternals: all 63 catalogue entries checked against the current
@@ -3231,15 +3388,6 @@ const defaultUnitCatalog={
       "priest": false
     },
     {
-      "name": "Scourge of Aqshy Melusai Ironscale",
-      "points": 150,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
       "name": "Blood Hags",
       "points": 150,
       "size": 10,
@@ -3314,197 +3462,6 @@ const defaultUnitCatalog={
     {
       "name": "Witch Aelves",
       "points": 120,
-      "size": 10,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Scourge of Aqshy Khainite Shadowstalkers",
-      "points": 120,
-      "size": 9,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    }
-  ],
-  "Idoneth Deepkin": [
-    {
-      "name": "Akhelian King",
-      "points": 140,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Akhelian Thrallmaster",
-      "points": 70,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Eidolon of Mathlann, Aspect of the Sea",
-      "points": 310,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Eidolon of Mathlann, Aspect of the Storm",
-      "points": 280,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Ikon of the Storm",
-      "points": 130,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Ikon of the Sea",
-      "points": 110,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Isharann Soulrender",
-      "points": 90,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Isharann Soulscryer",
-      "points": 100,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Isharann Tidecaster",
-      "points": 100,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Lotann, Warden of the Soul Ledgers",
-      "points": 90,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Mathaela, Oracle of the Abyss",
-      "points": 150,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": true,
-      "priest": false
-    },
-    {
-      "name": "Volturnos, High King of the Deep",
-      "points": 190,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Scourge of Aqshy Isharann Tidecaster",
-      "points": 120,
-      "size": 1,
-      "hero": true,
-      "isUnit": false,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Akhelian Allopex",
-      "points": 160,
-      "size": 1,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Akhelian Ishlaen Guard",
-      "points": 170,
-      "size": 3,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Akhelian Leviadon",
-      "points": 450,
-      "size": 1,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Akhelian Morrsarr Guard",
-      "points": 160,
-      "size": 3,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Namarti Reavers",
-      "points": 110,
-      "size": 10,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Namarti Thralls",
-      "points": 90,
-      "size": 10,
-      "hero": false,
-      "isUnit": true,
-      "wizard": false,
-      "priest": false
-    },
-    {
-      "name": "Scourge of Aqshy Namarti Reavers",
-      "points": 100,
       "size": 10,
       "hero": false,
       "isUnit": true,
@@ -8365,7 +8322,10 @@ const defaultUnitCatalog={
       "priest": false
     }
   ]
-};;
+}
+// Faction boundary safeguard: prevent Idoneth Deepkin records from appearing
+// in the Daughters of Khaine selector if another catalogue sync reintroduces them.
+const DOK_FOREIGN_UNIT_NAMES=new Set(["Akhelian Allopex", "Akhelian Ishlaen Guard", "Akhelian Leviadon", "Akhelian Morrsarr Guard", "Akhelian Thrallmaster", "Eidolon of Mathlann, Aspect of the Sea", "Eidolon of Mathlann, Aspect of the Storm", "Ikon of the Sea", "Ikon of the Storm", "Isharann Soulrender", "Isharann Soulscryer", "Isharann Tidecaster", "Lotann, Warden of the Soul Ledgers", "Mathaela, Oracle of the Abyss", "Namarti Reavers", "Namarti Thralls", "Scourge of Aqshy Isharann Tidecaster", "Scourge of Aqshy Namarti Reavers", "Volturnos, High King of the Deep"]); if(Array.isArray(defaultUnitCatalog["Daughters of Khaine"])) defaultUnitCatalog["Daughters of Khaine"]=defaultUnitCatalog["Daughters of Khaine"].filter(u=>!DOK_FOREIGN_UNIT_NAMES.has(u.name));
 
 // Imported Stormcast Eternals warscroll profiles — Version 19: remaining hero ability effects repaired.
 const importedWarscrollDetails = {
@@ -12350,13 +12310,191 @@ const importedWarscrollDetails = {
 };
 
 // Start with the supplied catalogue, then restore any edits made in this browser.
-const unitCatalog={"Lumineth Realm-lords":JSON.parse(JSON.stringify(defaultUnitCatalog["Lumineth Realm-lords"]||[]))};
+const unitCatalog={"Lumineth Realm-lords":JSON.parse(JSON.stringify(defaultUnitCatalog["Lumineth Realm-lords"]||[])),"Daughters of Khaine":JSON.parse(JSON.stringify(defaultUnitCatalog["Daughters of Khaine"]||[]))};
+
+// Daughters of Khaine warscroll details transcribed from the user's supplied battletome images.
+const DOK_WARSCROLL_DETAILS = {
+ "Witch Aelves":{
+  stats:{Move:'6"',Health:1,Save:"6+",Control:1,Ward:"6+"},
+  weapons:[{name:"Scian sá",type:"Melee",characteristics:{Attacks:3,Hit:"3+",Wound:"4+",Rend:"—",Damage:1}}],
+  abilities:[{name:"Frenzied Fervour",type:"Passive",effect:"Add 1 to the Rend characteristic of this unit’s melee weapons if it charged in the same turn."}],
+  keywords:["INFANTRY","CHAMPION","MUSICIAN (1/5)","STANDARD BEARER (1/5)","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Sisters of Slaughter":{
+  stats:{Move:'6"',Health:1,Save:"6+",Control:1,Ward:"6+"},
+  weapons:[{name:"Kruiplash",type:"Melee",characteristics:{Attacks:3,Hit:"3+",Wound:"4+",Rend:"—",Damage:1}}],
+  abilities:[{name:"Dance of Death",type:"Once Per Turn (Army), Any Combat Phase",effect:"Declare: Pick an enemy unit that charged this turn and is in combat with this unit to be the target. Effect: Subtract 1 from hit rolls and wound rolls for the target’s combat attacks for the rest of the turn."}],
+  keywords:["INFANTRY","CHAMPION","MUSICIAN (1/5)","STANDARD BEARER (1/5)","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Blood Hags":{
+  stats:{Move:'6"',Health:1,Save:"5+",Control:1,Ward:"6+"},
+  weapons:[
+   {name:"Ki’raich",type:"Ranged",characteristics:{Range:'10"',Attacks:1,Hit:"3+",Wound:"4+",Rend:1,Damage:1}},
+   {name:"Valthrai",type:"Melee",characteristics:{Attacks:3,Hit:"3+",Wound:"4+",Rend:1,Damage:1}}
+  ],
+  abilities:[
+   {name:"Wicked Wardens",type:"Passive",effect:"While this unit is wholly within 12” of a friendly Hag Queen on Cauldron of Blood, Slaughter Queen on Cauldron of Blood or Shrine of Dark Tribute, this unit’s melee weapons have Anti-charge (+1 Rend)."},
+   {name:"Crimson Offerings",type:"Once Per Turn (Army), Reaction: You declared the ‘Blessings of Khaine’ ability",effect:"If an enemy unit was destroyed by this unit’s combat attacks this turn, when resolving that ability, you can pick 2 blessings instead of 1."}
+  ],
+  keywords:["INFANTRY","CHAMPION","STANDARD BEARER (1/10)","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Khainite Shadowstalkers":{
+  stats:{Move:'6"',Health:1,Save:"5+",Control:1,Ward:"6+"},
+  weapons:[
+   {name:"Cursed Bolts and Missiles",type:"Ranged",characteristics:{Range:'10"',Attacks:2,Hit:"3+",Wound:"4+",Rend:1,Damage:1}},
+   {name:"Blades of Murder",type:"Melee",characteristics:{Attacks:2,Hit:"3+",Wound:"4+",Rend:1,Damage:1}}
+  ],
+  abilities:[{name:"Shadow Leap",type:"Once Per Turn (Army), Your Movement Phase",effect:"Remove this unit from the battlefield and set it up again on the battlefield more than 9” from all enemy units."}],
+  keywords:["INFANTRY","CHAMPION (1/9)","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Khinerai Heartrenders":{
+  stats:{Move:'12"',Health:2,Save:"5+",Control:1,Ward:"6+"},
+  weapons:[
+   {name:"Barbed Javelin",type:"Ranged",characteristics:{Range:'12"',Attacks:2,Hit:"3+",Wound:"4+",Rend:1,Damage:1}},
+   {name:"Barbed Javelin",type:"Melee",characteristics:{Attacks:1,Hit:"3+",Wound:"4+",Rend:"—",Damage:1}}
+  ],
+  abilities:[{name:"Fire and Flight",type:"Once Per Turn (Army), Reaction: You declared a SHOOT ability for this unit",effect:"After that SHOOT ability has been resolved, this unit can move 2D6”. It cannot move into combat during any part of that move."}],
+  keywords:["INFANTRY","CHAMPION","FLY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Khinerai Lifetakers":{
+  stats:{Move:'12"',Health:2,Save:"5+",Control:1,Ward:"6+"},
+  weapons:[{name:"Barbed Sickle",type:"Melee",characteristics:{Attacks:2,Hit:"3+",Wound:"4+",Rend:1,Damage:1}}],
+  abilities:[{name:"Fight and Flight",type:"Once Per Turn (Army), Any Combat Phase",effect:"If this unit is in combat, it can move 12”. It can pass through the combat ranges of enemy units but cannot end that move in combat. Then, roll a D3 for each enemy unit that this unit passed across during that move. On a 2+, inflict an amount of mortal damage on that enemy unit equal to the roll."}],
+  keywords:["INFANTRY","CHAMPION","FLY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Blood Sisters":{
+  stats:{Move:'8"',Health:3,Save:"5+",Control:1,Ward:"6+"},
+  weapons:[{name:"Heartshard Glaive",type:"Melee",characteristics:{Attacks:2,Hit:"3+",Wound:"4+",Rend:1,Damage:2,Keywords:"Crit (Mortal)"}}],
+  abilities:[{name:"Crystal Touch",type:"Once Per Turn (Army), Any Combat Phase",effect:"Declare: Pick an enemy INFANTRY or CAVALRY unit in combat with this unit to be the target. Effect: Roll a dice. If the roll is equal to or less than the target’s Health characteristic, the target has STRIKE-LAST for the rest of the turn."}],
+  keywords:["INFANTRY","CHAMPION","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Blood Stalkers":{
+  stats:{Move:'8"',Health:3,Save:"5+",Control:1,Ward:"6+"},
+  weapons:[
+   {name:"Heartseeker Bow",type:"Ranged",characteristics:{Range:'18"',Attacks:3,Hit:"3+",Wound:"4+",Rend:1,Damage:1,Keywords:"Crit (Auto-wound)"}},
+   {name:"Scianlar",type:"Melee",characteristics:{Attacks:2,Hit:"3+",Wound:"4+",Rend:"—",Damage:1}}
+  ],
+  abilities:[{name:"Barbed Arrows",type:"Once Per Turn (Army), Reaction: You declared a SHOOT ability for this unit",effect:"After that SHOOT ability has been resolved, if all of this unit’s attacks targeted the same enemy unit, roll a dice. Add 1 to the roll if any other friendly Blood Stalkers units picked that enemy unit to be the target of all of their shooting attacks this turn. On a 3+, until the start of your next turn, subtract 1 from the number of dice rolled when making charge rolls for the target, to a minimum of 1."}],
+  keywords:["INFANTRY","CHAMPION","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Bloodwrack Medusa":{
+  stats:{Move:'8"',Health:6,Save:"5+",Control:2,Ward:"6+"},
+  weapons:[{name:"Bloodwrack Spear and Whisperclaw",type:"Melee",characteristics:{Attacks:5,Hit:"3+",Wound:"4+",Rend:1,Damage:2,Keywords:"Crit (Mortal)"}}],
+  abilities:[
+   {name:"Exsanguinating Glare",type:"Once Per Turn (Army), Your Shooting Phase",effect:"Declare: If this unit is in combat, pick an enemy unit in combat with it to be the target. If this unit is not in combat, pick a visible enemy unit within 12\" of it to be the target. Effect: Roll a D3. On a 2+, inflict an amount of mortal damage on the target equal to the roll. Then, if any enemy models were slain by that mortal damage, inflict an amount of mortal damage on the target equal to its Health characteristic."},
+   {name:"Arcane Resonance",type:"Passive",effect:"Add 1 to casting rolls for this unit when it uses a SUMMON ability and add 1 to banishment rolls for this unit.",keywords:["EXALTED"]}
+  ],keywords:["HERO","WIZARD (1)","INFANTRY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Bloodwrack Shrine":{
+  stats:{Move:'6"',Health:12,Save:"4+",Control:5,Ward:"6+"},
+  weapons:[
+   {name:"Bloodwrack Stare",type:"Ranged",characteristics:{Range:'15"',Attacks:4,Hit:"3+",Wound:"3+",Rend:2,Damage:3,Keywords:"Crit (2 Hits); Shoot in Combat"}},
+   {name:"Shrine Guardians’ Blades",type:"Melee",characteristics:{Attacks:9,Hit:"3+",Wound:"4+",Rend:1,Damage:2}}
+  ],
+  abilities:[
+   {name:"Born of Slaughter",type:"Your Hero Phase",effect:"Declare: If there are fewer friendly Avatars of Khaine on the battlefield than there are friendly Bloodwrack Shrines on the battlefield, make a casting roll of 2D6. Effect: Set up an Avatar of Khaine wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units. Keywords: SPELL, SUMMON."},
+   {name:"Aura of Agony",type:"Once Per Turn (Army), Your Hero Phase",effect:"Effect: Until the start of your next turn, enemy MANIFESTATIONS cannot be set up within 12\" of this unit, and this unit has WARD (4+) against mortal damage inflicted by SPELL abilities, PRAYER abilities and abilities used by MANIFESTATIONS.",keywords:["EXALTED"]},
+   {name:"Agonising Spasms",type:"Reaction: You declared a SHOOT ability for this unit",effect:"After that SHOOT ability has been resolved, if all of this unit’s attacks made as part of that SHOOT ability targeted the same enemy unit and any enemy models were slain by those attacks, roll a dice. On a 3+, that enemy unit has a maximum control score of 1 for the rest of the turn."}
+  ],keywords:["HERO","WAR MACHINE","WIZARD (2)","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Hag Queen":{
+  stats:{Move:'6"',Health:5,Save:"5+",Control:2,Ward:"6+"},
+  weapons:[{name:"Blade of Khaine",type:"Melee",characteristics:{Attacks:5,Hit:"3+",Wound:"4+",Rend:1,Damage:1}}],
+  abilities:[{name:"Catechisms of Violence",type:"Once Per Turn (Army), Any Combat Phase",effect:"For the rest of the turn, each time a visible friendly DAUGHTERS OF KHAINE unit wholly within 12\" of this unit uses a FIGHT ability, after that ability has been resolved, you can pick a visible friendly DAUGHTERS OF KHAINE PRIEST wholly within 12\" of this unit. That Priest gains 1 ritual point.",keywords:["EXALTED"]}],
+  keywords:["HERO","PRIEST (1)","INFANTRY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Hag Queen on Cauldron of Blood":{
+  stats:{Move:'6"',Health:12,Save:"4+",Control:5,Ward:"6+"},
+  weapons:[
+   {name:"Shrine Guardians’ Blades",type:"Melee",characteristics:{Attacks:9,Hit:"3+",Wound:"4+",Rend:1,Damage:2}},
+   {name:"Avatar’s Sword",type:"Melee",characteristics:{Attacks:5,Hit:"3+",Wound:"3+",Rend:2,Damage:3,Keywords:"Companion"}}
+  ],
+  abilities:[
+   {name:"Wrathful Repulsion",type:"Once Per Turn (Army), Any Combat Phase",effect:"Declare: Pick a visible friendly DAUGHTERS OF KHAINE unit that is wholly within 12\" of this unit and is in combat with an enemy unit that charged this turn to be the target. If there are any friendly Slaughter Queens on Cauldrons of Blood on the battlefield, you can pick another eligible unit to be a second target. Effect: The targets have WARD (5+) for the rest of the turn.",keywords:["EXALTED"]},
+   {name:"Roaring Idol",type:"Once Per Turn (Army), Your Hero Phase",effect:"Declare: Pick a friendly DAUGHTERS OF KHAINE MANIFESTATION wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, the target cannot be picked to be the target of BANISH abilities used by enemy units until the start of your next turn."}
+  ],keywords:["HERO","PRIEST (1)","WAR MACHINE","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "High Gladiatrix":{
+  stats:{Move:'6"',Health:5,Save:"5+",Control:2,Ward:"6+"},
+  weapons:[{name:"Barbed Whip and Gladiatrix’s Blade",type:"Melee",characteristics:{Attacks:6,Hit:"3+",Wound:"4+",Rend:1,Damage:2}}],
+  abilities:[{name:"Paragon of Slaughter",type:"Once Per Turn (Army), Your Hero Phase",effect:"Declare: Pick a visible friendly DAUGHTERS OF KHAINE INFANTRY unit wholly within 12\" of this unit to be the target. Effect: If this unit is in combat, add 1 to the Rend characteristic of the target’s melee weapons for the rest of the turn. If this unit is not in combat, roll a dice. On a 3+, add 1 to the Rend characteristic of the target’s melee weapons for the rest of the turn.",keywords:["EXALTED"]}],
+  keywords:["HERO","INFANTRY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Krethusa the Croneseer":{
+  stats:{Move:'12"',Health:6,Save:"5+",Control:2,Ward:"3+"},
+  weapons:[{name:"Staff of Morai-Heg",type:"Melee",characteristics:{Attacks:4,Hit:"3+",Wound:"4+",Rend:1,Damage:"D3"}}],
+  abilities:[
+   {name:"The Croneseer",type:"Passive",effect:"Each time you perform a blood rite, immediately after the ability that destroyed a unit has been resolved, give this unit 1 prophecy token. While this unit has 2 or more prophecy tokens, it cannot be picked to be the target of shooting attacks or SPELL abilities used by enemy units. While it has 3 or more prophecy tokens, you can re-roll unmodified chanting rolls of 1 for this unit. While it has 4 or more prophecy tokens, if the unmodified hit roll for an attack that targets this unit is 1-4, the attack fails and the attack sequence ends."},
+   {name:"Omens of Doom",type:"Your Hero Phase",effect:"Declare: Make a chanting roll of D6. Effect: Pick 1 of the following effects. If the chanting roll was 10+, pick up to 2 different effects instead. Prophecy of Exile: Pick a visible enemy WIZARD or PRIEST within 18\" of this unit. Subtract 1 from that unit’s power level until the start of your next turn. Prophecy of Dark Wings: Pick a visible friendly DAUGHTERS OF KHAINE INFANTRY unit wholly within 12\" of this unit. That unit can immediately use the NORMAL MOVE ability as if it were your movement phase and counts as having used a RUN ability this turn. Prophecy of Futile Endeavours: Pick a visible enemy unit within 12\" of this unit. Until the start of your next turn, that unit’s attacks cannot score critical hits (treat them as regular hits instead)."}
+  ],keywords:["UNIQUE","HERO","PRIEST (2)","INFANTRY","FLY","WARD (3+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Melusai Ironscale":{
+  stats:{Move:'8"',Health:6,Save:"5+",Control:2,Ward:"6+"},
+  weapons:[{name:"Keldrisaith",type:"Melee",characteristics:{Attacks:6,Hit:"3+",Wound:"4+",Rend:1,Damage:2,Keywords:"Crit (Mortal)"}}],
+  abilities:[{name:"Ironscale’s Fury",type:"Passive",effect:"Each time a model in a friendly non-HERO DAUGHTERS OF KHAINE unit is slain by a combat attack, if that friendly unit is within this unit’s combat range and that model was in combat with the attacking unit, roll a dice. If that friendly unit is a Blood Sisters or Blood Stalkers unit, roll 2 dice instead. For each 5+, inflict 1 mortal damage on the attacking unit after the FIGHT ability has been resolved.",keywords:["EXALTED"]}],
+  keywords:["HERO","INFANTRY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "Morathi-Khaine":{
+  stats:{Move:'6"',Health:6,Save:"5+",Control:5,Ward:"4+"},
+  weapons:[{name:"Heartrender and Bladed Wings",type:"Melee",characteristics:{Attacks:3,Hit:"3+",Wound:"4+",Rend:2,Damage:2}}],
+  abilities:[
+   {name:"The Iron Heart of Khaine",type:"Passive",effect:"Each time you perform a blood rite, immediately after the ability that destroyed a unit has been resolved, pick 1 of the following effects: until the start of your next turn, this unit is only visible to enemy units while those units are within its combat range; heal (D6) this unit or a friendly Shadow Queen; a friendly Shadow Queen can immediately use the NORMAL MOVE or RETREAT ability as if it were your movement phase; remove this unit from the battlefield and set it up again more than 9\" from all enemy units; or, for the rest of the turn, set this unit’s Control characteristic to 5 and a friendly Shadow Queen’s Control characteristic to 15."},
+   {name:"Divine Matriarch",type:"Your Hero Phase",effect:"Declare: Pick a visible friendly DAUGHTERS OF KHAINE PRIEST or WIZARD wholly within 12\" of this unit to be the target. Effect: Add 1 to casting rolls and chanting rolls for the target until the start of your next turn."},
+   {name:"Surge of Hatred",type:"Your Hero Phase",effect:"Declare: Pick either a friendly Shadow Queen wholly within 12\" of this unit and in combat or a visible friendly non-HERO DAUGHTERS OF KHAINE unit wholly within 12\" of this unit and in combat to be the target, then make a casting roll of 2D6. Effect: If the target is a friendly Shadow Queen, it can immediately use a FIGHT ability as if it were your Combat Phase. Otherwise, inflict D3 mortal damage on each enemy unit in combat with the target. Keywords: SPELL."}
+  ],keywords:["HERO","WIZARD (3)","MONSTER","UNIQUE","WARMASTER","FLY","WARD (4+)","ORDER","DAUGHTERS OF KHAINE"]
+ },
+ "The Shadow Queen":{
+  stats:{Move:'8"',Health:10,Save:"4+",Control:5,Ward:"4+"},
+  weapons:[
+   {name:"Heartrender",type:"Melee",characteristics:{Attacks:3,Hit:"3+",Wound:"3+",Rend:2,Damage:2,Keywords:"Crit (Mortal)"}},
+   {name:"Envenomed Tail",type:"Melee",characteristics:{Attacks:1,Hit:"3+",Wound:"3+",Rend:2,Damage:2,Keywords:"Crit (Mortal)"}}
+  ],
+  abilities:[
+   {name:"Battle Damaged",type:"Passive",effect:"While this unit has 10 or more damage points, the Attacks characteristic of its Heartrender is 5."},
+   {name:"Two Bodies, One Soul",type:"Once Per Battle (Army), Any Combat Phase",effect:"Declare: This unit can use this ability even if it has been destroyed. If you have used the Blessings of Khaine ability 3 or more times this battle, pick a friendly Morathi-Khaine or Shadow Queen that has been destroyed to be the target. Effect: Set up a replacement unit identical to the target within 3\" of a friendly Morathi-Khaine or Shadow Queen."},
+   {name:"Coils of the Shadow Queen",type:"Once Per Turn (Army), Any Combat Phase",effect:"Declare: If any enemy units are constricted, they are no longer constricted. Pick an enemy HERO or MONSTER in combat with this unit to be the target. Effect: Roll a dice. On a 3+, until the start of your next turn, the target is constricted while it is in combat with this unit. This unit’s combat attacks that target a constricted enemy unit score critical hits on unmodified hit rolls of 5+."},
+   {name:"Crown of Serpents",type:"Passive",effect:"Declare: Pick an enemy unit in combat with this unit to be the target. Effect: Roll 5 dice. Add 2 to each roll if the target is constricted. For each 5+, pick 1 effect; you cannot pick the same effect more than once per turn: subtract 1 from hit rolls for the target’s combat attacks for the rest of the turn; subtract 1 from wound rolls for the target’s combat attacks for the rest of the turn; treat random characteristic rolls for the Damage characteristic of the target’s melee weapons as unmodified rolls of 1 for the rest of the turn; inflict D3 mortal damage on the target; or the target cannot be healed or have slain models returned to it for the rest of the turn."}
+  ],keywords:["HERO","MONSTER","WARD (4+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Slaughter Queen":{
+  stats:{Move:'6"',Health:5,Save:"5+",Control:2,Ward:"6+"},
+  weapons:[{name:"Deathsword and Blade of Khaine",type:"Melee",characteristics:{Attacks:6,Hit:"3+",Wound:"4+",Rend:1,Damage:1}}],
+  abilities:[{name:"Fanatical Blademaster",type:"Once Per Turn (Army), Your Hero Phase",effect:"Declare: Pick a visible friendly DAUGHTERS OF KHAINE unit wholly within 12\" of this unit to be the target. Effect: Roll a dice. On a 3+, pick a blessing from the Blessings of Khaine ability that is not active. The effect of that blessing applies to the target until the start of your next turn as if it were active. If you have used the Blessings of Khaine ability 3 or more times this battle, you can pick 2 blessings instead of 1.",keywords:["EXALTED"]}],
+  keywords:["HERO","PRIEST (1)","INFANTRY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ },
+ "Slaughter Queen on Cauldron of Blood":{
+  stats:{Move:'6"',Health:12,Save:"4+",Control:5,Ward:"6+"},
+  weapons:[
+   {name:"Shrine Guardians’ Blades",type:"Melee",characteristics:{Attacks:9,Hit:"3+",Wound:"4+",Rend:1,Damage:2}},
+   {name:"Avatar’s Sword",type:"Melee",characteristics:{Attacks:5,Hit:"3+",Wound:"3+",Rend:2,Damage:3,Keywords:"Companion"}}
+  ],
+  abilities:[
+   {name:"Consecrated Revulsion",type:"Passive",effect:"Add 1 to save rolls for visible friendly DAUGHTERS OF KHAINE INFANTRY units while they are wholly within 12\" of this unit."},
+   {name:"Icon of Slaughter",type:"Passive",effect:"Each time a friendly DAUGHTERS OF KHAINE unit wholly within 12\" of this unit uses the RALLY command, you can make 3 additional rally rolls of D6. In addition, if there are any friendly Hag Queens on Cauldrons of Blood on the battlefield when that command is used, you receive D3 additional rally points.",keywords:["EXALTED"]}
+  ],keywords:["HERO","PRIEST (1)","WAR MACHINE","WARD (6+)","ORDER","DAUGHTERS OF KHAINE","AELF"]
+ }
+
+};
+
 Object.entries(importedWarscrollDetails).forEach(([name,details])=>{const unit=(unitCatalog["Stormcast Eternals"]||[]).find(u=>u.name===name);if(unit)unit.details=details;});
 Object.values(unitCatalog).flat().forEach(u=>{u.wizard=false;u.priest=false});
 Object.entries(importedWarscrollDetails).forEach(([name,details])=>{
  const unit=(unitCatalog["Stormcast Eternals"]||[]).find(u=>u.name===name);
  if(unit)unit.details=details;
 });
+Object.entries(DOK_WARSCROLL_DETAILS).forEach(([name,details])=>{
+ const unit=(unitCatalog["Daughters of Khaine"]||[]).find(u=>u.name===name);
+ if(unit)unit.details=details;
+});
+// Keep Daughters of Khaine hero casting/priest roles aligned with their supplied warscroll keywords.
+const DOK_ROLE_FLAGS={"Hag Queen":{priest:true},"Krethusa the Croneseer":{priest:true},"Morathi-Khaine":{wizard:true},"Bloodwrack Medusa":{wizard:true},"Bloodwrack Shrine":{wizard:true},"Slaughter Queen":{priest:true},"Hag Queen on Cauldron of Blood":{priest:true},"Slaughter Queen on Cauldron of Blood":{priest:true}};
+Object.entries(DOK_ROLE_FLAGS).forEach(([name,flags])=>{const unit=(unitCatalog["Daughters of Khaine"]||[]).find(u=>u.name===name);if(unit)Object.assign(unit,flags);});
+// The November 2026 Battle Profiles list a separate matched-play Scourge of Aqshy Melusai Ironscale entry (150 points).
+const dokIronscale=(unitCatalog["Daughters of Khaine"]||[]).find(u=>u.name==="Melusai Ironscale");
+if(dokIronscale&&!(unitCatalog["Daughters of Khaine"]||[]).some(u=>u.name==="Scourge of Aqshy Melusai Ironscale")){
+ const scourge=JSON.parse(JSON.stringify(dokIronscale));scourge.name="Scourge of Aqshy Melusai Ironscale";scourge.points=150;scourge.matchedPlay2026_27=true;scourge.regimentOptions="Any non-AELF";(unitCatalog["Daughters of Khaine"]||[]).push(scourge);
+}
+
 
 const ARMY_DB_NAME="armyForgeLocalData";
 function openArmyDB(){
@@ -12403,7 +12541,6 @@ async function restorePersistentCatalogue(){
     if(match){match.wizard=!!(match.wizard||old.wizard);match.priest=!!(match.priest||old.priest)}
     else{current.push(old);byName.set(key,old)}
    });
-  Object.keys(unitCatalog).forEach(f=>{if(f!=="Lumineth Realm-lords")delete unitCatalog[f]});
    unitCatalog[faction]=current;
   });
  }
@@ -12428,11 +12565,16 @@ function renderAlliances(){
 }
 function renderFactions(){
  const box=$("factionSection");box.classList.remove("hidden");$("factionHeading").textContent=state.alliance+" factions";$("factionCount").textContent=data[state.alliance].length+" AVAILABLE";
- $("factions").innerHTML=data[state.alliance].map(f=>{const ready=f==="Lumineth Realm-lords";const count=(unitCatalog[f]||[]).length;return `<button class="faction ${state.faction===f?'selected':''}" data-faction="${escapeHtml(f)}" ${ready?"":"disabled"}><strong>${escapeHtml(f)}</strong><small>${ready?`${count} VERIFIED UNIT PROFILES · ${(formations[f]||[]).length} FORMATIONS`:"WORKBOOK NOT ADDED YET"}</small></button>`}).join("");
+ $("factions").innerHTML=data[state.alliance].map(f=>{const ready=f==="Lumineth Realm-lords"||f==="Daughters of Khaine";const count=(unitCatalog[f]||[]).length;const status=f==="Daughters of Khaine"?"FACTION RULES & REGIMENT RESTRICTIONS ADDED":`${count} VERIFIED UNIT PROFILES · ${(formations[f]||[]).length} FORMATIONS`;return `<button class="faction ${state.faction===f?'selected':''}" data-faction="${escapeHtml(f)}" ${ready?"":"disabled"}><strong>${escapeHtml(f)}</strong><small>${ready?status:"WORKBOOK NOT ADDED YET"}</small></button>`}).join("");
  document.querySelectorAll("[data-faction]").forEach(b=>b.onclick=()=>{state.faction=b.dataset.faction;state.formation=null;state.spellLore=null;state.prayerLore=null;state.manifestationLore=null;document.querySelectorAll("[data-faction]").forEach(x=>x.classList.toggle("selected",x===b));renderFormations();$("loreSection").classList.remove("hidden");renderLores();$("pointsSection").classList.remove("hidden");renderPoints();updateEnter();updateSetupSteps()});
 }
 function formationCost(){const f=(formations[state.faction]||[]).find(x=>x.name===state.formation);return f?Number(f.points)||0:0}
-function factionTerrainCost(){return state.faction==="Stormcast Eternals"&&state.factionTerrain==="Stormreach Portal"?20:0}
+function factionTerrainCostForName(name){
+ const profile=window.PIGGY_FACTION_TERRAIN_PROFILES?.[state.faction]?.[name];
+ if(profile&&Number.isFinite(Number(profile.points)))return Number(profile.points);
+ return state.faction==="Stormcast Eternals"&&name==="Stormreach Portal"?20:0;
+}
+function factionTerrainCost(){return state.factionTerrain?factionTerrainCostForName(state.factionTerrain):0}
 function renderFormations(){
  $("formationSection").classList.remove("hidden");
  const fs=formations[state.faction]||[];
@@ -12511,13 +12653,14 @@ function renderFactionTerrain(){
  }
  panel.classList.remove("hidden");
  note.textContent=state.faction==="Stormcast Eternals"?"Select one faction terrain feature if you wish to include it. Stormreach Portal costs 20 points and is included in the army total; terrain does not increase the unit count.":"Select one faction terrain feature if you wish to include it. Terrain does not increase the unit count.";
- select.innerHTML='<option value="">— No faction terrain selected —</option>'+options.map(n=>`<option value="${escapeHtml(n)}" ${state.factionTerrain===n?'selected':''}>${escapeHtml(n)}</option>`).join("");
+ select.innerHTML='<option value="">— No faction terrain selected —</option>'+options.map(n=>`<option value="${escapeHtml(n)}" ${state.factionTerrain===n?'selected':''}>${escapeHtml(n)} (${factionTerrainCostForName(n)} pts)</option>`).join("");
  select.value=state.factionTerrain||"";
- $("summaryTerrain").textContent="Faction terrain: "+(state.factionTerrain?(state.factionTerrain+(factionTerrainCost()?" ("+factionTerrainCost()+" pts)":"")):"Not selected");
+ $("summaryTerrain").textContent="Faction terrain: "+(state.factionTerrain?(state.factionTerrain+" ("+factionTerrainCost()+" pts)"):"Not selected");
  select.onchange=()=>{
   state.factionTerrain=select.value||null;
-  $("summaryTerrain").textContent="Faction terrain: "+(state.factionTerrain?(state.factionTerrain+(factionTerrainCost()?" ("+factionTerrainCost()+" pts)":"")):"Not selected");
-  $("confirmedTerrain").textContent="Faction terrain: "+(state.factionTerrain?(state.factionTerrain+(factionTerrainCost()?" ("+factionTerrainCost()+" pts)":"")):"Not selected");
+  $("summaryTerrain").textContent="Faction terrain: "+(state.factionTerrain?(state.factionTerrain+" ("+factionTerrainCost()+" pts)"):"Not selected");
+
+ renderConfirmedTerrain();
  };
 }
 
@@ -12608,7 +12751,10 @@ function renderRegiments(){
    if(!confirm("Delete this regiment and remove its units from the army?"))return;
   }
   const r=state.regiments.find(x=>String(x.id)===String(id));
-  state.units=state.units.filter(u=>String(u.regimentId)!==String(id)&&(!r||String(u.id)!==String(r.leaderId)));
+  const removedIds=state.units.filter(u=>String(u.regimentId)===String(id)||(!r||String(u.id)===String(r.leaderId))).map(u=>String(u.id));
+  state.units=state.units.filter(u=>!removedIds.includes(String(u.id)));
+  if(removedIds.includes(String(state.heroicTraitHeroId)))state.heroicTraitHeroId=null;
+  if(removedIds.includes(String(state.artefactHeroId)))state.artefactHeroId=null;
   state.regiments=state.regiments.filter(x=>String(x.id)!==String(id));
   if(String(state.activeRegimentId)===String(id))state.activeRegimentId=state.regiments[0]?.id||null;
   if(String(state.pendingAddToRegimentId)===String(id))state.pendingAddToRegimentId=null;
@@ -12631,6 +12777,8 @@ function renderRegiments(){
   const r=state.regiments.find(x=>String(x.id)===String(unit.regimentId)||String(x.leaderId)===String(id));
   if(r&&String(r.leaderId)===String(id)){r.leaderId=null;r.general=false;}
   state.units=state.units.filter(u=>u.id!==id);
+  if(String(state.heroicTraitHeroId)===String(id))state.heroicTraitHeroId=null;
+  if(String(state.artefactHeroId)===String(id))state.artefactHeroId=null;
   renderAvailableUnits();renderRoster();
  });
 }
@@ -12771,9 +12919,68 @@ function luminethRestrictionLabel(unit, leader){
  if(kws.includes("HURAKAN"))return "Hurakan";
  return "Specified regiment option";
 }
+
+// Daughters of Khaine regiment permissions transcribed from the supplied
+// November 2026 Battle Profiles. Keep these rules local so catalogue syncs
+// cannot silently remove the official regiment options.
+const DOK_REGIMENT_RULES={
+ "Bloodwrack Medusa":{options:"0-1 Coven Matriarch; Any non-AELF"},
+ "Bloodwrack Shrine":{options:"0-1 Coven Matriarch; Any non-AELF"},
+ "Hag Queen":{options:"0-1 Coven Matriarch; Any AELF",coven:true},
+ "Hag Queen on Cauldron of Blood":{options:"0-1 Coven Matriarch; Any AELF",coven:true},
+ "High Gladiatrix":{options:"Any AELF",coven:true},
+ "Krethusa the Croneseer":{options:"0-1 Coven Matriarch; Any AELF",coven:true},
+ "Melusai Ironscale":{options:"Any non-AELF"},
+ "Morathi-Khaine":{options:"The Shadow Queen (required); 0-1 Coven Matriarch; Any Daughters of Khaine"},
+ "The Shadow Queen":{options:"None",joinOnly:"Morathi-Khaine"},
+ "Slaughter Queen":{options:"0-1 Coven Matriarch; Any AELF",coven:true},
+ "Slaughter Queen on Cauldron of Blood":{options:"0-1 Coven Matriarch; Any AELF",coven:true},
+ "Scourge of Aqshy Melusai Ironscale":{options:"Any non-AELF",matchedPlay2026_27:true}
+};
+const DOK_COVEN_MATRIARCHS=new Set(["Hag Queen","Hag Queen on Cauldron of Blood","High Gladiatrix","Krethusa the Croneseer","Slaughter Queen","Slaughter Queen on Cauldron of Blood"]);
+function dokCanonicalName(v){return String(v||"").replace(/^Scourge of Aqshy\s+/i,"").replace(/\s+/g," ").trim().toLowerCase();}
+function dokKeywords(unit){return (unit?.details?.keywords||unit?.keywords||[]).map(x=>String(x).toUpperCase().replace(/\s*\([^)]*\)/g,"").trim());}
+function dokLeaderOptions(hero){return DOK_REGIMENT_RULES[hero?.name]?.options||String(hero?.regimentOptions||"").trim();}
+function dokIsCovenMatriarch(unit){return DOK_COVEN_MATRIARCHS.has(unit?.name)||/Coven Matriarch/i.test(String(unit?.regimentOptions||""));}
+function dokUnitAllowedForLeader(unit,leader,regiment){
+ if(!unit||!leader||!regiment)return false;
+ const ln=leader.name, un=unit.name, opts=dokLeaderOptions(leader), kws=dokKeywords(unit);
+ if(unit.hero||kws.includes("HERO")){
+  if(un==="The Shadow Queen")return ln==="Morathi-Khaine"&&!state.units.some(x=>x.name===un);
+  if(ln==="Morathi-Khaine"&&dokIsCovenMatriarch(unit)){
+   return /0-1\s+Coven Matriarch/i.test(opts)&&!state.units.some(x=>String(x.regimentId)===String(regiment.id)&&dokIsCovenMatriarch(x));
+  }
+  return false;
+ }
+ if(/Any\s+Daughters of Khaine/i.test(opts))return kws.includes("DAUGHTERS OF KHAINE");
+ if(/Any\s+AELF/i.test(opts))return kws.includes("AELF");
+ if(/Any\s+non-AELF/i.test(opts))return !kws.includes("AELF");
+ return false;
+}
+function dokRegimentValidation(){
+ for(const r of state.regiments){
+  const leader=state.units.find(u=>String(u.id)===String(r.leaderId));
+  if(!leader)continue;
+  if(leader.name==="Morathi-Khaine"){
+   const members=state.units.filter(u=>String(u.regimentId)===String(r.id));
+   if(!members.some(u=>u.name==="The Shadow Queen"))return "Morathi-Khaine’s regiment must include The Shadow Queen.";
+  }
+  const matriarchs=state.units.filter(u=>String(u.regimentId)===String(r.id)&&u.name!==leader.name&&dokIsCovenMatriarch(u));
+  if(matriarchs.length>1)return leader.name+"’s regiment can include no more than 1 Coven Matriarch.";
+ }
+ const shadow=state.units.find(u=>u.name==="The Shadow Queen");
+ if(shadow){const r=state.regiments.find(x=>String(x.id)===String(shadow.regimentId));const leader=r&&state.units.find(u=>String(u.id)===String(r.leaderId));if(leader?.name!=="Morathi-Khaine")return "The Shadow Queen can only be included in Morathi-Khaine’s regiment.";}
+ return "";
+}
+
+function isFactionTerrainUnit(unit){
+ const kws=(unit?.details?.keywords||[]).map(x=>String(x).toLowerCase());
+ const role=String(unit?.battlefieldRole||unit?.role||unit?.category||unit?.details?.battlefieldRole||unit?.details?.role||"").toLowerCase();
+ return kws.some(x=>x.includes("faction terrain")) || role.includes("faction terrain") || regimentRole(unit)==="Faction Terrain";
+}
 function renderAvailableUnits(){
  const term=$("catalogSearch").value.trim().toLowerCase();
- const all=factionUnits();
+ const all=factionUnits().filter(u=>!isFactionTerrainUnit(u));
  const pending=state.regiments.find(r=>String(r.id)===String(state.pendingAddToRegimentId));
  const pickingLeader=!!pending&&!pending.leaderId&&String(state.regimentHeroPickerFor)===String(pending.id);
  const active=pending;
@@ -12782,6 +12989,8 @@ function renderAvailableUnits(){
   if(!u.name.toLowerCase().includes(term))return false;
   if(pickingLeader)return !!u.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(u));
   if(selectedLeader&&state.faction==="Lumineth Realm-lords"&&luminethHeroOptionText(selectedLeader).trim())return luminethUnitAllowedForLeader(u,selectedLeader,active);
+  if(selectedLeader&&state.faction==="Daughters of Khaine")return dokUnitAllowedForLeader(u,selectedLeader,active);
+  if(u.name==="The Shadow Queen")return false;
   return true;
  });
  const note=catalogueNotes[state.faction];
@@ -12795,6 +13004,7 @@ function renderAvailableUnits(){
     ? " Select ADD HERO or ADD UNIT on the regiment you want to use before choosing a unit."
     : " Create a regiment below before adding units.";
  if(selectedLeader&&state.faction==="Lumineth Realm-lords"&&luminethHeroOptionText(selectedLeader).trim()) $("catalogueInfo").textContent += " Showing only units permitted by "+selectedLeader.name+"'s Battle Profile.";
+ if(selectedLeader&&state.faction==="Daughters of Khaine") $("catalogueInfo").textContent += " Showing only units permitted by "+selectedLeader.name+"'s November 2026 Battle Profile.";
  const roleOrder=["Hero","Infantry","Cavalry","Monster","War Machine","Faction Terrain","Other"];
  const groups=new Map();
  units.forEach(u=>{const role=regimentRole(u);if(!groups.has(role))groups.set(role,[]);groups.get(role).push(u)});
@@ -12807,10 +13017,10 @@ function renderAvailableUnits(){
   const detailBlock=d.stats||weapons||abilities||keywords?`<details class="catalog-detail"><summary>VIEW WARSCROLL DETAILS</summary>${stat}${weapons?`<h4>Weapons</h4>${weapons}`:""}${abilities?`<h4>Abilities</h4>${abilities}`:""}${keywords}</details>`:"";
   const isHeroUnit=!!u.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(u));
   const duplicateHero=isHeroUnit&&state.units.some(x=>x.name===u.name&&(x.hero||luminethIsParagonCandidate(x)));
-  const eligible=!!pending&&(pickingLeader?isHeroUnit:(selectedLeader&&state.faction==="Lumineth Realm-lords"?luminethUnitAllowedForLeader(u,selectedLeader,active):!!selectedLeader));
-  const actionText=pickingLeader?"SELECT AS LEADER":(isHeroUnit?"ADD PARAGON HERO":"ADD TO REGIMENT");
+  const eligible=!!pending&&(pickingLeader?isHeroUnit:(selectedLeader&&state.faction==="Lumineth Realm-lords"?luminethUnitAllowedForLeader(u,selectedLeader,active):(selectedLeader&&state.faction==="Daughters of Khaine"?dokUnitAllowedForLeader(u,selectedLeader,active):!!selectedLeader)));
+  const actionText=pickingLeader?"SELECT AS LEADER":(isHeroUnit?(state.faction==="Daughters of Khaine"&&dokIsCovenMatriarch(u)?"ADD AS COVEN MATRIARCH":"ADD PARAGON HERO"):"ADD TO REGIMENT");
   const buttonText=!pending?"SELECT REGIMENT FIRST":(duplicateHero?"HERO ALREADY IN ARMY":(!eligible?"NOT ELIGIBLE FOR THIS REGIMENT":actionText));
-  const restrictionHint=selectedLeader&&state.faction==="Lumineth Realm-lords"?`<small class="regiment-eligibility">${eligible?"Permitted by "+escapeHtml(selectedLeader.name)+"’s Battle Profile":"Not permitted by "+escapeHtml(selectedLeader.name)+"’s Battle Profile"}</small>`:"";
+  const restrictionHint=selectedLeader&&(state.faction==="Lumineth Realm-lords"||state.faction==="Daughters of Khaine")?`<small class="regiment-eligibility">${eligible?"Permitted by "+escapeHtml(selectedLeader.name)+"’s Battle Profile":"Not permitted by "+escapeHtml(selectedLeader.name)+"’s Battle Profile"}</small>`:"";
   const matchedPlayNote=u.matchedPlay2026_27?`<small class="regiment-eligibility">Legal for Matched Play using the General’s Handbook 2026–27 battlepack</small>`:"";
   return `<div class="catalog-unit"><div><strong>${escapeHtml(u.name)}</strong><small>${u.points} points · Unit size: ${u.size??"Not set"}${u.baseDimensions?" · Base: "+escapeHtml(u.baseDimensions):""} · ${[u.hero?"Hero":"",u.isUnit?"Unit":"",u.wizard?"Wizard":"",u.priest?"Priest":""].filter(Boolean).join(", ")||"Unclassified"}</small>${restrictionHint}${matchedPlayNote}</div><button class="secondary" data-add-catalog="${escapeHtml(u.name)}" ${!eligible||duplicateHero?"disabled":""}>${buttonText}</button>${detailBlock}</div>`;
  };
@@ -12840,7 +13050,14 @@ function renderAvailableUnits(){
    alert(unit.name+" is not permitted in "+activeLeader.name+"'s regiment according to the supplied Battle Profiles.");
    return;
   }
-  const entry={id:Date.now()+Math.floor(Math.random()*10000),name:unit.name,points:Number(unit.points)||0,basePoints:Number(unit.points)||0,size:unit.size,baseSize:unit.baseSize??unit.size,baseDimensions:unit.baseDimensions??null,canReinforce:!!unit.canReinforce,canJoinAsParagon:!!unit.canJoinAsParagon,canJoinNamedRegiment:unit.canJoinNamedRegiment||null,matchedPlay2026_27:!!unit.matchedPlay2026_27,reinforcementMultiplier:Number(unit.reinforcementMultiplier)||2,reinforced:false,hero:!!unit.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(unit)),isUnit:unit.isUnit,wizard:unit.wizard,priest:unit.priest,regimentOptions:unit.regimentOptions||null,details:unit.details?JSON.parse(JSON.stringify(unit.details)):null,status:"",controlScore:"",regimentId:active.id};
+  if(!isLeaderPick&&state.faction==="Daughters of Khaine"&&!dokUnitAllowedForLeader(unit,activeLeader,active)){
+   alert(unit.name+" is not permitted in "+activeLeader.name+"'s regiment according to the November 2026 Battle Profiles.");
+   return;
+  }
+  if(isLeaderPick&&state.faction==="Daughters of Khaine"&&unit.name==="The Shadow Queen"){
+   alert("The Shadow Queen can only be included in Morathi-Khaine’s regiment.");return;
+  }
+  const entry={id:Date.now()+Math.floor(Math.random()*10000),name:unit.name,points:Number(unit.points)||0,basePoints:Number(unit.points)||0,size:unit.size,baseSize:unit.baseSize??unit.size,baseDimensions:unit.baseDimensions??null,canReinforce:!!unit.canReinforce,canJoinAsParagon:!!unit.canJoinAsParagon,canJoinNamedRegiment:unit.canJoinNamedRegiment||null,matchedPlay2026_27:!!unit.matchedPlay2026_27,reinforcementMultiplier:Number(unit.reinforcementMultiplier)||2,reinforced:false,hero:!!unit.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(unit)),isUnit:unit.isUnit,wizard:unit.wizard,priest:unit.priest,regimentOptions:unit.regimentOptions||(state.faction==="Daughters of Khaine"?DOK_REGIMENT_RULES[unit.name]?.options:null),details:unit.details?JSON.parse(JSON.stringify(unit.details)):null,statuses:[],status:"",controlScore:"",regimentId:active.id};
   state.units.push(entry);
   if(isLeaderPick){active.leaderId=entry.id;entry.isRegimentLeader=true;state.regimentHeroPickerFor=null;}
   state.pendingAddToRegimentId=null;
@@ -12849,11 +13066,48 @@ function renderAvailableUnits(){
  });
 }
 
+function eligibleEnhancementHeroes(){
+ return (state.units||[]).filter(u=>{
+  const kws=(u.details?.keywords||[]).map(k=>String(k).toUpperCase().replace(/\s*\([^)]*\)/g,""));
+  const isHero=!!u.hero||kws.includes("HERO");
+  return isHero&&!kws.includes("UNIQUE");
+ });
+}
+function factionEnhancementOptions(type){
+ if(state.faction==="Daughters of Khaine")return (window.DOK_BATTLE_PROFILE_OPTIONS||[]).filter(x=>x.type===type).map(x=>x.name);
+ if(state.faction==="Lumineth Realm-lords")return (window.LUMINETH_DATA?.armyOptions||[]).filter(x=>x.Type===type).map(x=>x.Name);
+ return [];
+}
+function renderHeroEnhancements(){
+ const host=$("heroEnhancementChoices");if(!host)return;
+ const heroes=eligibleEnhancementHeroes();
+ const renderChoice=(type,label,nameKey,heroKey)=>{
+  const options=factionEnhancementOptions(type),selected=state[nameKey]||"",target=state[heroKey]||"";
+  const optionHtml='<option value="">— No '+label+' selected —</option>'+options.map(n=>`<option value="${escapeHtml(n)}" ${selected===n?"selected":""}>${escapeHtml(n)}</option>`).join("");
+  const heroHtml='<option value="">— Assign to an eligible Hero —</option>'+heroes.map(h=>`<option value="${h.id}" ${String(target)===String(h.id)?"selected":""}>${escapeHtml(h.name)}</option>`).join("");
+  return `<div class="lore-group" style="margin-top:12px"><h4>${label}</h4><div class="field"><label>${label}</label><select data-enhancement-option="${nameKey}" style="width:100%">${optionHtml}</select></div><div class="field"><label>Assign to Hero</label><select data-enhancement-hero="${heroKey}" style="width:100%" ${selected?"":"disabled"}>${heroHtml}</select></div></div>`;
+ };
+ host.innerHTML=renderChoice("Heroic Trait","Heroic Trait","heroicTraitName","heroicTraitHeroId")+renderChoice("Artefact of Power","Artefact of Power","artefactName","artefactHeroId");
+ host.querySelectorAll("[data-enhancement-option]").forEach(el=>el.addEventListener("change",()=>{
+  const key=el.dataset.enhancementOption;state[key]=el.value||null;
+  if(!el.value)state[key.replace("Name","HeroId")]=null;
+  renderHeroEnhancements();
+ }));
+ host.querySelectorAll("[data-enhancement-hero]").forEach(el=>el.addEventListener("change",()=>{state[el.dataset.enhancementHero]=el.value||null;}));
+}
+function heroEnhancementText(unit){
+ const id=String(unit.id);
+ const parts=[];
+ if(state.heroicTraitName&&String(state.heroicTraitHeroId)===id)parts.push("Heroic Trait: "+state.heroicTraitName);
+ if(state.artefactName&&String(state.artefactHeroId)===id)parts.push("Artefact: "+state.artefactName);
+ return parts;
+}
 function renderRoster(){
  const total=state.units.reduce((a,u)=>a+u.points,0)+formationCost()+factionTerrainCost(),remaining=state.points-total,pct=Math.min(100,total/state.points*100);
  $("usedPoints").textContent=total.toLocaleString("en-GB");$("limitPoints").textContent=state.points.toLocaleString("en-GB");$("remaining").textContent=remaining.toLocaleString("en-GB")+" pts";$("progress").style.width=pct+"%";$("progress").style.background=total>state.points?"#b95757":"linear-gradient(90deg,#8e6937,#e3c17a)";
  const unitCount=$("unitCount");if(unitCount)unitCount.textContent=state.units.length+" UNIT"+(state.units.length===1?"":"S");$("summaryCount").textContent=state.units.length;
  renderRegiments();
+ renderHeroEnhancements();
 }
 
 let pendingPdfImport=[];
@@ -13326,13 +13580,266 @@ function renderConfirmedWarscroll(u){
  const d=u.details||{};
  const statEntries=Object.entries(d.stats||{});
  const stats=statEntries.length?`<div class="statline">${statEntries.map(([k,v])=>`<span><b>${escapeHtml(k)}:</b> ${escapeHtml(v)}</span>`).join("")}</div>`:"";
- const weapons=(d.weapons||[]).map(w=>`<div class="profile"><b>${escapeHtml(w.name||"Weapon")}</b> <small>(${escapeHtml(w.type||"Weapon")})</small><p>${Object.entries(w.characteristics||{}).map(([k,v])=>`${escapeHtml(k)}: ${escapeHtml(v)}`).join(" · ")}</p></div>`).join("");
+ const weapons=(d.weapons||[]).map((w,wi)=>`<div class="profile weapon-profile"><div class="weapon-profile-head"><b>${escapeHtml(w.name||"Weapon")}</b> <small>(${escapeHtml(w.type||"Weapon")})</small><button type="button" class="weapon-roll-trigger" data-roll-unit="${u.id}" data-roll-weapon="${wi}">ROLL ATTACK</button></div><p>${Object.entries(w.characteristics||{}).map(([k,v])=>`${escapeHtml(k)}: ${escapeHtml(v)}`).join(" · ")}</p></div>`).join("");
  const abilities=(d.abilities||[]).map(a=>`<div class="profile"><b>${escapeHtml(a.name||"Ability")}</b> <small>(${escapeHtml(a.type||"Ability")})</small><p>${escapeHtml(a.effect||"")}</p>${a.keywords?`<p><small>${escapeHtml(a.keywords)}</small></p>`:""}</div>`).join("");
  const keywords=(d.keywords||[]).length?`<p><b>Keywords:</b> ${d.keywords.map(escapeHtml).join(", ")}</p>`:"";
  if(!stats&&!weapons&&!abilities&&!keywords)return `<p class="notice">No imported warscroll details are available for this unit.</p>`;
  return `<details class="catalog-detail confirmed-warscroll"><summary>VIEW WARSCROLL</summary>${stats}${weapons?`<h4>Weapons</h4>${weapons}`:""}${abilities?`<h4>Abilities</h4>${abilities}`:""}${keywords}</details>`;
 }
+function renderConfirmedTerrain(){
+ const host=$("confirmedTerrain");
+ if(!host)return;
+ if(!state.factionTerrain){host.innerHTML="<b>Faction terrain:</b> Not selected";return;}
+ const name=state.factionTerrain;
+ const profile=window.PIGGY_FACTION_TERRAIN_PROFILES?.[state.faction]?.[name]||{};
+ const points=factionTerrainCost();
+ const stats=profile.stats||{};
+ const statsHtml=Object.keys(stats).length?`<div class="terrain-stats">${Object.entries(stats).map(([k,v])=>`<span><b>${escapeHtml(k)}:</b> ${escapeHtml(v)}</span>`).join("")}</div>`:"";
+ const abilities=profile.abilities||[];
+ const abilitiesHtml=abilities.length?abilities.map(a=>`<div class="terrain-ability"><b>${escapeHtml(a.name||"Ability")}</b>${a.timing?` <small>· ${escapeHtml(a.timing)}</small>`:""}${a.declaration?`<p><b>Declare:</b> ${escapeHtml(a.declaration)}</p>`:""}${a.effect?`<p><b>Effect:</b> ${escapeHtml(a.effect)}</p>`:""}${a.universal?`<p><small>Terrain rules: ${escapeHtml(a.universal)}</small></p>`:""}</div>`).join(""):"<p>No terrain abilities are available in the imported faction rules.</p>";
+ host.innerHTML=`<div class="terrain-confirmed-head"><b>Faction terrain: ${escapeHtml(name)}</b><strong>${points} pts</strong></div>${statsHtml}<div class="terrain-abilities"><b>Terrain abilities</b>${abilitiesHtml}</div>`;
+}
+
+const LUMINETH_RUNE_INFO={
+ strength:{name:"Varinor, Rune of Strength",base:"Add 1 to run rolls and charge rolls for this unit.",enhancedRiver:"While Ydrilqi, Rune of the River is depicted, add 1 to wound rolls for this unit’s combat attacks.",enhancedWind:"While Orealí, Rune of the Wind is depicted, this unit can use Shoot and/or Charge abilities even if it used a Retreat ability in the same turn."},
+ mountain:{name:"Alaithi, Rune of the Mountain",base:"This unit has Ward (5+).",enhancedStrength:"While Varinor, Rune of Strength is depicted, this unit’s melee weapons have Anti-charge (+1 Rend).",enhancedRiver:"While Ydrilqi, Rune of the River is depicted, subtract 1 from wound rolls for attacks made by enemy units while they are in combat with this unit."},
+ river:{name:"Ydrilqi, Rune of the River",base:"Subtract 2 from charge rolls for enemy units while they are within 12” of this unit.",enhancedMountain:"While Alaithi, Rune of the Mountain is depicted, this unit ignores negative modifiers to hit rolls and wound rolls for its attacks.",enhancedWind:"While Orealí, Rune of the Wind is depicted, this unit can immediately move up to 3”, pass through enemy combat ranges and end that move in combat."},
+ wind:{name:"Orealí, Rune of the Wind",base:"Subtract 1 from hit rolls for attacks made by enemy units while they are in combat with this unit.",enhancedStrength:"While Varinor, Rune of Strength is depicted, add 4” to this unit’s Move characteristic.",enhancedMountain:"While Alaithi, Rune of the Mountain is depicted, add 5 to this unit’s control score."},
+ zenith:{name:"Thalari, Rune of the Zenith",base:"Add 2 to casting rolls for this unit if it is a friendly Lumineth Realm-lords WIZARD.",enhancedFour:"If 4 or more unique runes are depicted on your battle scripture, add 4” to this unit’s Move characteristic and its attacks score critical hits on unmodified hit rolls of 5+."}
+};
+const LUMINETH_RUNE_KEYS=["strength","mountain","river","wind","zenith"];
+function ensureLuminethRuneRounds(){if(!Array.isArray(state.luminethRuneRounds))state.luminethRuneRounds=[];while(state.luminethRuneRounds.length<5)state.luminethRuneRounds.push({rune:"",targets:[]});state.luminethRuneRounds=state.luminethRuneRounds.slice(0,5);}
+function luminethRuneTargetIds(round){return Array.isArray(round.targets)?round.targets.map(String):[];}
+function renderLuminethRuneTracker(){
+ const panel=$("luminethRuneTracker"),host=$("luminethRuneRoundRows"),effects=$("luminethRuneUnitEffects"),activeSummary=$("luminethRuneActiveSummary");
+ if(!panel||!host||!effects||!activeSummary)return;
+ const active=state.faction==="Lumineth Realm-lords";
+ panel.classList.toggle("hidden",!active);
+ if(!active)return;
+ ensureLuminethRuneRounds();
+ const runeOptions='<option value="">— No rune depicted —</option>'+LUMINETH_RUNE_KEYS.map(k=>`<option value="${k}">${escapeHtml(LUMINETH_RUNE_INFO[k].name)}</option>`).join("");
+ const activeRounds=state.luminethRuneRounds.map((r,i)=>r.rune?{...r,index:i}:null).filter(Boolean);
+ const uniqueActive=[...new Set(activeRounds.map(r=>r.rune))];
+ activeSummary.innerHTML='<div class="rune-active-summary-label">Runes depicted so far</div>'+
+  (activeRounds.length?uniqueActive.map(key=>`<span class="rune-active-chip">${escapeHtml(LUMINETH_RUNE_INFO[key].name)} <small>×${activeRounds.filter(r=>r.rune===key).length}</small></span>`).join(""):'<span class="rune-active-empty">No runes depicted yet. Select a rune below to begin.</span>');
+ host.innerHTML=state.luminethRuneRounds.map((round,i)=>{
+  const targets=luminethRuneTargetIds(round);
+  const isZenith=round.rune==="zenith";
+  const targetHtml=isZenith?"":state.units.map(u=>`<label class="rune-target-option"><input type="checkbox" data-rune-round="${i}" data-rune-target="${u.id}" ${targets.includes(String(u.id))?"checked":""} ${!round.rune?"disabled":""}>${escapeHtml(u.name)}</label>`).join("");
+  const targetNote=isZenith?"Thalari applies to all friendly Lumineth Realm-lords WIZARDS; it does not require unit targets.": "Choose up to 2 friendly units to receive this rune’s effects. The rune remains depicted for later rounds.";
+  const targetNames=state.units.filter(u=>targets.includes(String(u.id))).map(u=>u.name);
+  const summaryText=round.rune?`${LUMINETH_RUNE_INFO[round.rune].name}${isZenith?"":" · "+targets.length+"/2 units"}${targetNames.length?" · "+targetNames.join(", "):""}`:"No rune selected";
+  return `<details class="rune-round-card"><summary><strong>Battle Round ${i+1}</strong><span class="tag">${escapeHtml(summaryText)}</span></summary><div class="rune-round-body"><select data-rune-select="${i}" aria-label="Rune for battle round ${i+1}">${runeOptions.replace(`value="${round.rune}"`,`value="${round.rune}" selected`)}</select><div class="rune-round-note">${targetNote}</div>${isZenith?"":`<div class="rune-target-list">${targetHtml||'<span class="rune-round-note">Add units to your army to assign rune targets.</span>'}</div>`}</div></details>`;
+ }).join("");
+ const depicted=new Set(state.luminethRuneRounds.filter(r=>r.rune).map(r=>r.rune));
+ const runeCounts={};state.luminethRuneRounds.forEach(r=>{if(r.rune)runeCounts[r.rune]=(runeCounts[r.rune]||0)+1;});
+ const globalEffects=[];
+ if(runeCounts.zenith){
+  globalEffects.push(`<div class="rune-unit-effect"><strong>All friendly Lumineth Realm-lords WIZARDS</strong><p>Thalari, Rune of the Zenith: Add 2 to casting rolls.</p></div>`);
+ }
+ if(depicted.size>=4){
+  globalEffects.push(`<div class="rune-unit-effect"><strong>All friendly Lumineth Realm-lords units</strong><p>Four or more unique runes are depicted: Add 4” to the Move characteristic. Their attacks score critical hits on unmodified hit rolls of 5+.</p></div>`);
+ }
+ const unitCards=state.units.map(u=>{
+  const assigned=[];
+  state.luminethRuneRounds.forEach((r,i)=>{if(r.rune&&luminethRuneTargetIds(r).includes(String(u.id)))assigned.push({key:r.rune,round:i+1});});
+  if(!assigned.length)return "";
+  const uniqueCount=depicted.size,lines=[];
+  assigned.forEach(a=>{
+   const info=LUMINETH_RUNE_INFO[a.key];lines.push(`<p><b>Round ${a.round} · ${escapeHtml(info.name)}:</b> ${escapeHtml(info.base)}</p>`);
+   const other=(key)=>depicted.has(key);
+   if(a.key==="strength"){if(other("river"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedRiver)}</p>`);if(other("wind"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedWind)}</p>`);}
+   if(a.key==="mountain"){if(other("strength"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedStrength)}</p>`);if(other("river"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedRiver)}</p>`);}
+   if(a.key==="river"){if(other("mountain"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedMountain)}</p>`);if(other("wind"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedWind)}</p>`);}
+   if(a.key==="wind"){if(other("strength"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedStrength)}</p>`);if(other("mountain"))lines.push(`<p><b>Enhanced:</b> ${escapeHtml(info.enhancedMountain)}</p>`);}
+  });
+  return `<div class="rune-unit-effect"><strong>${escapeHtml(u.name)}</strong>${lines.join("")}</div>`;
+ }).filter(Boolean);
+ effects.innerHTML=(globalEffects.join("")+unitCards.join(""))||( '<div class="empty">No runes have been depicted yet. Choose a rune for a battle round and assign targets where required.</div>');
+ host.querySelectorAll("[data-rune-select]").forEach(el=>el.addEventListener("change",()=>{
+  const i=Number(el.dataset.runeSelect),round=state.luminethRuneRounds[i];if(!round)return;
+  round.rune=el.value;round.targets=[];
+  renderLuminethRuneTracker();
+ }));
+ host.querySelectorAll("[data-rune-target]").forEach(el=>el.addEventListener("change",()=>{
+  const i=Number(el.dataset.runeRound),round=state.luminethRuneRounds[i];if(!round)return;
+  const id=String(el.dataset.runeTarget),set=new Set(luminethRuneTargetIds(round));
+  if(el.checked){if(set.size>=2){el.checked=false;alert("Each rune instance can target no more than 2 friendly units.");return;}set.add(id);}else set.delete(id);
+  round.targets=[...set];renderLuminethRuneTracker();
+ }));
+}
+
+
+let activeWeaponRoll=null;
+function weaponCharacteristic(chars,...names){const entries=Object.entries(chars||{});for(const wanted of names){const found=entries.find(([k])=>k.toLowerCase().replace(/[^a-z]/g,"")===wanted.toLowerCase().replace(/[^a-z]/g,""));if(found)return found[1];}return null;}
+function parseTarget(value){const m=String(value??"").match(/(\d+)\s*\+/);return m?Math.max(2,Math.min(6,Number(m[1]))):null;}
+function parseAttackCount(value){const s=String(value??"").trim().toUpperCase().replace(/\s/g,"");if(/^\d+$/.test(s))return {count:Math.max(0,Math.min(100,Number(s))),label:s};const m=s.match(/^(\d*)D6(?:([+-])(\d+))?$/);if(m)return {count:null,label:s,dice:Number(m[1]||1),mod:m[2]==="+"?Number(m[3]):m[2]==="-"?-Number(m[3]||0):0};return {count:1,label:s||"1",unknown:true};}
+function unitStatusList(unit){const raw=Array.isArray(unit.statuses)?unit.statuses:(unit.status?[unit.status]:[]);return [...new Set(raw.filter(Boolean))];}
+function weaponRollModifiers(unit){
+ const statuses=unitStatusList(unit);let hit=(statuses.includes("plus_hit")?1:0)-(statuses.includes("minus_hit")?1:0);let wound=(statuses.includes("plus_wound")?1:0)-(statuses.includes("minus_wound")?1:0);
+ const rounds=state.faction==="Lumineth Realm-lords"&&Array.isArray(state.luminethRuneRounds)?state.luminethRuneRounds:[];
+ const depicted=new Set(rounds.filter(r=>r.rune).map(r=>r.rune));
+ const hasTarget=key=>rounds.some(r=>r.rune===key&&(r.targets||[]).map(String).includes(String(unit.id)));
+ if(hasTarget("strength")&&depicted.has("river"))wound+=1;
+ return {hit,wound};
+}
+function randomDie(){return Math.floor(Math.random()*6)+1;}
+function weaponKeywordText(weapon){
+ // Weapon data can store abilities in several shapes depending on its source:
+ // top-level keyword fields, characteristic rows, or nested ability/notes fields.
+ // Search the complete weapon record so Crit abilities are not missed when imported.
+ const chars=weapon.characteristics||{};
+ const direct=String(weapon.keywords||weapon.weaponKeywords||weapon.weapon_keywords||weaponKeywordValue(chars)||"");
+ let record="";
+ try{record=JSON.stringify(weapon);}catch(e){record="";}
+ return (direct+" "+record).toLowerCase();
+}
+function weaponKeywordValue(chars){
+ const entry=Object.entries(chars||{}).find(([k])=>k.toLowerCase().replace(/[^a-z]/g,"")==="weaponkeywords");
+ return entry?entry[1]:"";
+}
+function openWeaponDice(unitId,weaponIndex){
+ const unit=state.units.find(u=>String(u.id)===String(unitId));if(!unit)return;const weapon=(unit.details?.weapons||[])[Number(weaponIndex)];if(!weapon)return;
+ const chars=weapon.characteristics||{},attacks=weaponCharacteristic(chars,"Attacks","Attack"),hit=parseTarget(weaponCharacteristic(chars,"Hit")),wound=parseTarget(weaponCharacteristic(chars,"Wound")),damage=weaponCharacteristic(chars,"Damage"),attackInfo=parseAttackCount(attacks);
+ if(!hit||!wound){alert("This weapon profile is missing a readable Hit or Wound target, so the dice roller cannot resolve it.");return;}
+ const keywords=weaponKeywordText(weapon),critAuto=/crit\s*\(\s*auto[- ]?wound\s*\)/i.test(keywords),critMortal=/crit\s*\(\s*mortal\s*\)/i.test(keywords),critTwoHits=/crit\s*\(\s*2\s*hits?\s*\)/i.test(keywords);
+ const mods=weaponRollModifiers(unit);
+ activeWeaponRoll={unit,weapon,attacks,attackInfo,hit,wound,damage,mods,critAuto,critMortal,critTwoHits,hitRolls:null,successes:0,criticalAutoCount:0,criticalMortalCount:0,criticalTwoHitsCount:0,woundSuccesses:0,woundsRolled:false};
+ $("weaponDiceTitle").textContent=weapon.name||"Weapon dice roller";$("weaponDiceMeta").textContent=unit.name+" · "+(weapon.type||"Weapon");
+ $("weaponDiceProfile").innerHTML=`<strong>${escapeHtml(weapon.name||"Weapon")}</strong><p>${Object.entries(chars).map(([k,v])=>`${escapeHtml(k)}: ${escapeHtml(v)}`).join(" · ")}</p>`;
+ const labels=[];if(mods.hit)labels.push(`${mods.hit>0?"+":""}${mods.hit} to hit`);if(mods.wound)labels.push(`${mods.wound>0?"+":""}${mods.wound} to wound`);
+ if(critAuto)labels.push("Crit (Auto-wound): unmodified 6s bypass wound rolls");
+ if(critMortal)labels.push("Crit (Mortal): unmodified 6s inflict mortal damage; variable Damage is rolled per critical hit");
+ if(critTwoHits)labels.push("Crit (2 Hits): each unmodified 6 generates 2 wound dice");
+ $("weaponDiceModifiers").innerHTML=`<strong>Applied modifiers:</strong> ${labels.length?labels.map(escapeHtml).join(" · "):"None"}<br>Hit and wound modifiers change the result for the target number. Critical abilities trigger only on an unmodified hit roll of 6.`;
+ $("weaponHitInstruction").textContent=`Roll ${attackInfo.label} attack${attackInfo.count===1?"":"s"} · need ${hit}+ to hit.`;
+ $("weaponWoundInstruction").textContent=`Successful non-critical hits generate wound dice · need ${wound}+ to wound.`;
+ $("weaponHitResults").innerHTML="";$("weaponWoundResults").innerHTML="";$("weaponResolutionResults").innerHTML="";$("weaponResolutionStage").hidden=true;
+ $("rollHitDice").disabled=false;$("rollWoundDice").disabled=true;
+ $("weaponDiceOverlay").classList.add("open");$("weaponDiceOverlay").setAttribute("aria-hidden","false");
+ if(attackInfo.count===null){const rolled=Array.from({length:attackInfo.dice},randomDie);attackInfo.count=Math.max(0,rolled.reduce((a,b)=>a+b,0)+attackInfo.mod);$("weaponHitInstruction").textContent+=` Attack count: ${rolled.join(" + ")}${attackInfo.mod?` ${attackInfo.mod>0?"+":"−"} ${Math.abs(attackInfo.mod)}`:""} = ${attackInfo.count}.`;}
+}
+function renderRollingDice(count){
+ return Array.from({length:count},(_,i)=>`<span class="weapon-die rolling" style="--die-delay:${i*65}ms" aria-label="Die rolling"></span>`).join("");
+}
+function renderDice(values,target,modifier,criticalType){
+ return values.map(raw=>{
+  const adjusted=raw+modifier,success=adjusted>=target,critical=raw===6?criticalType:"";
+  const cls=critical==="auto"?"critical-auto":critical==="mortal"?"critical-mortal":success?"success":"fail";
+  const label=critical==="auto"?"AUTO-WOUND":critical==="mortal"?"MORTAL":success?"Successful":"Unsuccessful";
+  return `<span class="weapon-die ${cls} ${success||critical?"":"failed-score"}" title="${label}: unmodified ${raw}${modifier?`, modified ${adjusted}`:""}">${raw}${modifier?` <small>→ ${adjusted}</small>`:""}${critical?`<span class="weapon-crit-label">${critical==="auto"?"AUTO-WOUND":"MORTAL"}</span>`:""}</span>`;
+ }).join("");
+}
+function parseDamageExpression(value){
+ const s=String(value??"").trim().toUpperCase().replace(/\s/g,"");
+ if(/^\d+$/.test(s))return {kind:"fixed",value:Math.max(0,Number(s)),label:s};
+ const m=s.match(/^(\d*)D([36])(?:([+-])(\d+))?$/);
+ if(m)return {kind:"dice",count:Number(m[1]||1),sides:Number(m[2]),mod:m[3]==="+"?Number(m[4]):m[3]==="-"?-Number(m[4]||0):0,label:s};
+ return {kind:"unknown",label:s||"Unknown"};
+}
+function rollDamageExpression(expr){
+ if(expr.kind==="fixed")return {total:expr.value,rolls:[],display:String(expr.value)};
+ if(expr.kind!=="dice")return {total:null,rolls:[],display:expr.label};
+ const rolls=Array.from({length:expr.count},()=>randomDie());
+ const mapped=rolls.map(n=>expr.sides===3?Math.ceil(n/2):n);
+ const total=Math.max(0,mapped.reduce((a,b)=>a+b,0)+expr.mod);
+ return {total,rolls,mapped,display:`${rolls.map((n,i)=>expr.sides===3?`${n}→${mapped[i]}`:String(n)).join(" + ")}${expr.mod?` ${expr.mod>0?"+":"−"} ${Math.abs(expr.mod)}`:""} = ${total}`};
+}
+function finishWeaponResolution(r){
+ const normalWounds=r.woundSuccesses||0,autoWounds=r.criticalAutoCount||0;
+ const saves=normalWounds+autoWounds,mortalCount=r.criticalMortalCount||0;
+ const expr=parseDamageExpression(r.damage);
+ const damageRolls=[];
+ if(mortalCount&&expr.kind==="dice"){
+  for(let i=0;i<mortalCount;i++)damageRolls.push(rollDamageExpression(expr));
+ }
+ let mortalTotal=null;
+ if(mortalCount&&expr.kind==="fixed")mortalTotal=mortalCount*expr.value;
+ else if(mortalCount&&expr.kind==="dice")mortalTotal=damageRolls.reduce((sum,x)=>sum+(x.total||0),0);
+ const damageDetails=mortalCount===0
+  ?"No Crit (Mortal) results; 0 mortal damage from critical hits."
+  :expr.kind==="unknown"
+   ?`${mortalCount} Crit (Mortal) result${mortalCount===1?"":"s"}; damage characteristic “${escapeHtml(expr.label)}” could not be rolled automatically.`
+   :expr.kind==="fixed"
+    ?`${mortalCount} × ${expr.value} Damage = <strong>${mortalTotal} mortal damage</strong>.`
+    :`<strong>${mortalTotal} total mortal damage</strong> from ${mortalCount} critical hit${mortalCount===1?"":"s"} (${damageRolls.map((x,i)=>`Hit ${i+1}: ${x.display}`).join("; ")}).`;
+ $("weaponResolutionStage").hidden=false;
+ $("weaponResolutionResults").innerHTML=
+  `<div class="weapon-resolution-line"><strong>Saves to be made:</strong> ${saves} total — ${normalWounds} from successful wound rolls${r.critAuto?` and ${autoWounds} automatic wounds from unmodified hit rolls of 6`:""}.</div>`+
+  `<div class="weapon-resolution-line"><strong>Mortal damage:</strong> ${damageDetails}</div>`+
+  (r.critAuto?`<p>Crit (Auto-wound) sixes were removed from the wound dice and added directly to the number of saves required.</p>`:"")+
+  (r.critMortal?`<p>Crit (Mortal) sixes bypass wound rolls and saves; their Damage characteristic is inflicted as mortal damage.</p>`:"");
+}
+function rollWeaponHits(){
+ const r=activeWeaponRoll;if(!r||r.hitRolls)return;
+ const rolls=Array.from({length:r.attackInfo.count},randomDie);
+ r.hitRolls=rolls;
+ r.criticalAutoCount=r.critAuto?rolls.filter(n=>n===6).length:0;
+ r.criticalMortalCount=!r.critAuto&&r.critMortal?rolls.filter(n=>n===6).length:0;
+ r.criticalTwoHitsCount=!r.critAuto&&!r.critMortal&&r.critTwoHits?rolls.filter(n=>n===6).length:0;
+ const hasCriticalRule=r.critAuto||r.critMortal||r.critTwoHits;
+ const ordinarySuccesses=rolls.filter(n=>(!(hasCriticalRule&&n===6))&&n+r.mods.hit>=r.hit).length;
+ const critSuccesses=r.criticalAutoCount+r.criticalMortalCount;
+ r.successes=ordinarySuccesses+(r.criticalTwoHitsCount*2);
+ $("rollHitDice").disabled=true;$("rollWoundDice").disabled=true;
+ $("weaponHitResults").innerHTML=`<div><b>Hit dice rolling:</b> ${renderRollingDice(rolls.length)}</div><p>Rolling ${rolls.length} dice…</p>`;
+ const delay=900+Math.max(0,rolls.length-1)*65;
+ setTimeout(()=>{
+  if(!activeWeaponRoll||activeWeaponRoll!==r)return;
+  const critType=r.critAuto?"auto":r.critMortal?"mortal":"";
+  $("weaponHitResults").innerHTML=`<div><b>Hit dice:</b> ${renderDice(rolls,r.hit,r.mods.hit,critType)}</div><p><b>${ordinarySuccesses+critSuccesses} successful hit${ordinarySuccesses+critSuccesses===1?"":"s"}</b> out of ${rolls.length} attacks (target ${r.hit}+).${r.criticalAutoCount?` ${r.criticalAutoCount} auto-wound critical hit${r.criticalAutoCount===1?"":"s"}.`:""}${r.criticalMortalCount?` ${r.criticalMortalCount} mortal critical hit${r.criticalMortalCount===1?"":"s"}.`:""}${r.criticalTwoHitsCount?` ${r.criticalTwoHitsCount} Crit (2 Hits) result${r.criticalTwoHitsCount===1?"":"s"}, generating ${r.criticalTwoHitsCount*2} wound dice.`:""}</p>`;
+  $("rollWoundDice").disabled=r.successes===0;
+  $("weaponWoundInstruction").textContent=r.successes?`Roll ${r.successes} wound dice · need ${r.wound}+ to wound.${r.criticalTwoHitsCount?` This includes ${r.criticalTwoHitsCount*2} wound dice from Crit (2 Hits).`:""}`:"No successful hits need wound rolls.";
+  if(r.successes===0){r.woundsRolled=true;r.woundSuccesses=0;finishWeaponResolution(r);}
+ },delay);
+}
+function rollWeaponWounds(){
+ const r=activeWeaponRoll;if(!r||!r.hitRolls||r.woundsRolled)return;
+ r.woundsRolled=true;
+ const rolls=Array.from({length:r.successes},randomDie),successes=rolls.filter(n=>n+r.mods.wound>=r.wound).length;
+ r.woundSuccesses=successes;
+ $("rollWoundDice").disabled=true;
+ $("weaponWoundResults").innerHTML=`<div><b>Wound dice rolling:</b> ${renderRollingDice(rolls.length)}</div><p>Rolling ${rolls.length} dice…</p>`;
+ const delay=900+Math.max(0,rolls.length-1)*65;
+ setTimeout(()=>{
+  if(!activeWeaponRoll||activeWeaponRoll!==r)return;
+  $("weaponWoundResults").innerHTML=`<div><b>Wound dice:</b> ${renderDice(rolls,r.wound,r.mods.wound)}</div><p><b>${successes} successful wound${successes===1?"":"s"}</b> out of ${rolls.length} wound rolls (target ${r.wound}+).</p>`;
+  finishWeaponResolution(r);
+ },delay);
+}
+function closeWeaponDice(){$("weaponDiceOverlay").classList.remove("open");$("weaponDiceOverlay").setAttribute("aria-hidden","true");activeWeaponRoll=null;}
+
+
+function dokExaltedAbilitiesForUnit(unit){
+ const abilities=unit?.details?.abilities||[];
+ return abilities.filter(a=>{
+  const raw=a.keywords??a.Keywords??[];
+  const words=Array.isArray(raw)?raw:[raw];
+  return words.some(k=>String(k).toUpperCase().split(/[,;|]/).map(x=>x.trim()).includes("EXALTED"));
+ }).map(a=>({name:a.name||"Unnamed ability",effect:a.effect||a.description||""}));
+}
+function dokEligibleAnointed(){return (state.units||[]).filter(u=>u.hero&&!(u.details?.keywords||[]).some(k=>String(k).toUpperCase().replace(/\s*\([^)]*\)/g,"")==="UNIQUE"));}
+function dokEnsureTracker(){if(!state.dokAnointed)state.dokAnointed={currentHeroId:null,history:[],abilities:[]};state.dokAnointed.history||=[];state.dokAnointed.abilities||=[];}
+function renderDokAnointed(){
+ const panel=$("dokAnointedPanel");if(!panel)return;
+ const active=state.faction==="Daughters of Khaine";$("toggleDokAnointed").classList.toggle("hidden",!active);panel.classList.toggle("hidden",!active||panel.dataset.open!=="true");if(!active)return;
+ dokEnsureTracker();const heroes=dokEligibleAnointed(),current=heroes.find(u=>String(u.id)===String(state.dokAnointed.currentHeroId));
+ $("dokAnointedCurrent").innerHTML=current?`<div class="anointed-card"><b>Current Anointed Ritualist: ${escapeHtml(current.name)}</b></div>`:'<div class="anointed-card">No Anointed Ritualist currently selected.</div>';
+ $("dokAnointedActions").innerHTML=current?'<button type="button" class="secondary" id="dokUndoCurrent">UNDO CURRENT SELECTION</button><button type="button" class="secondary" id="dokMarkDestroyed">MARK HERO DESTROYED</button>':`<div class="anointed-controls"><select id="dokChooseHero"><option value="">Select eligible non-UNIQUE Hero…</option>${heroes.map(u=>`<option value="${u.id}">${escapeHtml(u.name)}</option>`).join("")}</select><button type="button" id="dokAppointHero">APPOINT ANOINTED</button></div>`;
+ $("dokAnointedAbilities").innerHTML=state.dokAnointed.abilities.length?state.dokAnointed.abilities.map((a,i)=>`<div class="anointed-ability"><div class="anointed-row"><b>${escapeHtml(a.name)}</b><button class="secondary" type="button" data-remove-dok-ability="${i}">REMOVE</button></div><div class="anointed-meta">Source: ${escapeHtml(a.sourceName)}${a.inherited?" · Inherited":" · Current"}</div><p>${escapeHtml(a.effect)}</p></div>`).join(""):'<div class="anointed-card">No EXALTED abilities recorded.</div>';
+ $("dokAnointedHistory").innerHTML=state.dokAnointed.history.map((x,i)=>`<div class="anointed-card"><div class="anointed-row"><div><b>${escapeHtml(x.heroName)}</b><div class="anointed-meta">${x.destroyed?"Destroyed":"Selection undone"} · ${x.abilityNames.join(", ")||"No EXALTED abilities"}</div></div><button class="secondary" type="button" data-undo-dok-history="${i}">UNDO STEP</button></div></div>`).join("")||'<div class="anointed-card">No succession history yet.</div>';
+ const appoint=$("dokAppointHero");if(appoint)appoint.onclick=()=>{const hero=heroes.find(u=>String(u.id)===$("dokChooseHero").value);if(!hero)return;const list=dokExaltedAbilitiesForUnit(hero);const ix=state.dokAnointed.history.length;state.dokAnointed.currentHeroId=hero.id;state.dokAnointed.history.push({heroId:hero.id,heroName:hero.name,destroyed:false,abilityNames:list.map(a=>a.name)});list.forEach(a=>state.dokAnointed.abilities.push({name:a.name,effect:a.effect,sourceId:hero.id,sourceName:hero.name,historyIndex:ix,inherited:false}));renderDokAnointed();};
+ const undo=$("dokUndoCurrent");if(undo)undo.onclick=()=>{const rec=state.dokAnointed.history.at(-1);if(!rec||String(rec.heroId)!==String(state.dokAnointed.currentHeroId))return;state.dokAnointed.abilities=state.dokAnointed.abilities.filter(a=>a.historyIndex!==state.dokAnointed.history.length-1);state.dokAnointed.history.pop();state.dokAnointed.currentHeroId=null;renderDokAnointed();};
+ const dead=$("dokMarkDestroyed");if(dead)dead.onclick=()=>{const hero=heroes.find(u=>String(u.id)===String(state.dokAnointed.currentHeroId));const rec=[...state.dokAnointed.history].reverse().find(x=>String(x.heroId)===String(state.dokAnointed.currentHeroId)&&!x.destroyed);if(!hero||!rec)return;hero.destroyed=true;rec.destroyed=true;state.dokAnointed.abilities.forEach(a=>a.inherited=true);state.dokAnointed.currentHeroId=null;renderConfirmedArmy();};
+ document.querySelectorAll("[data-remove-dok-ability]").forEach(el=>el.onclick=()=>{state.dokAnointed.abilities.splice(+el.dataset.removeDokAbility,1);renderDokAnointed();});
+ document.querySelectorAll("[data-undo-dok-history]").forEach(el=>el.onclick=()=>{const i=+el.dataset.undoDokHistory,rec=state.dokAnointed.history[i];if(!rec)return;if(i!==state.dokAnointed.history.length-1)return alert("Undo succession steps in reverse order, starting with the latest step.");state.dokAnointed.abilities=state.dokAnointed.abilities.filter(a=>a.historyIndex!==i);const removed=state.dokAnointed.history.pop();const oldHero=(state.units||[]).find(u=>String(u.id)===String(removed?.heroId));if(oldHero)oldHero.destroyed=false;state.dokAnointed.currentHeroId=null;renderConfirmedArmy();});
+}
+document.addEventListener("click",e=>{if(e.target?.id==="toggleDokAnointed"){const panel=$("dokAnointedPanel");panel.dataset.open=panel.dataset.open==="true"?"false":"true";renderDokAnointed();}});
+
 function renderConfirmedArmy(){
+ const heroIds=new Set(eligibleEnhancementHeroes().map(u=>String(u.id)));
+ if(state.heroicTraitName&&!heroIds.has(String(state.heroicTraitHeroId))){alert("Assign the selected Heroic Trait to an eligible non-UNIQUE Hero before confirming the army.");return;}
+ if(state.artefactName&&!heroIds.has(String(state.artefactHeroId))){alert("Assign the selected Artefact of Power to an eligible non-UNIQUE Hero before confirming the army.");return;}
  $("builderScreen").classList.add("hidden");
  $("setup").classList.add("hidden");
  $("confirmedScreen").classList.remove("hidden");
@@ -13342,16 +13849,26 @@ function renderConfirmedArmy(){
  $("confirmedUnitCount").textContent=state.units.length+" selected unit"+(state.units.length===1?"":"s");
  $("confirmedFormation").textContent="Formation: "+(state.formation||"Not selected");
  $("confirmedLores").textContent="Spell lore: "+(state.spellLore||"None selected")+" · Prayer lore: "+(state.prayerLore||"None selected")+" · Manifestation lore: "+(state.manifestationLore||"None selected");
- $("confirmedTerrain").textContent="Faction terrain: "+(state.factionTerrain?(state.factionTerrain+(factionTerrainCost()?" ("+factionTerrainCost()+" pts)":"")):"Not selected");
+
+ renderLuminethRuneTracker();
+ renderDokAnointed();
+ renderConfirmedTerrain();
  $("confirmedUnits").innerHTML=state.units.length?state.units.map((u,i)=>{
-  const opts=statusOptions.filter(([value])=>value!=="power_level"||canHavePowerLevel(u));
-  const select=opts.map(([value,label])=>`<option value="${value}" ${u.status===value?"selected":""}>${label}</option>`).join("");
-  const control=u.status==="control_score"?`<input class="control-score" type="number" step="1" placeholder="Value" aria-label="Control score increase value" data-control-score="${u.id}" value="${escapeHtml(u.controlScore??"")}">`:"";
-  return `<div class="status-unit"><div><strong>${escapeHtml(u.name)}</strong><small>${u.points} pts · Size ${u.size??"—"}${u.hero?" · Hero":""}${u.wizard?" · Wizard":""}${u.priest?" · Priest":""}</small>${renderConfirmedWarscroll(u)}</div><div class="status-controls"><select aria-label="Status for ${escapeHtml(u.name)}" data-status="${u.id}">${select}</select>${control}</div></div>`;
+  const statuses=unitStatusList(u);
+  const opts=statusOptions.filter(([value])=>value&&(!statuses.includes(value))&&(value!=="power_level"||canHavePowerLevel(u)));
+  const select=opts.map(([value,label])=>`<option value="${value}">${label}</option>`).join("");
+  const chips=statuses.map(value=>{const label=statusOptions.find(s=>s[0]===value)?.[1]||value;return `<span class="status-chip">${escapeHtml(label)} <button type="button" aria-label="Remove ${escapeHtml(label)}" data-remove-status="${u.id}" data-value="${value}">×</button></span>`;}).join("");
+  const control=statuses.includes("control_score")?`<input class="control-score" type="number" step="1" placeholder="Value" aria-label="Control score increase value" data-control-score="${u.id}" value="${escapeHtml(u.controlScore??"")}">`:"";
+  return `<div class="status-unit${u.destroyed?" is-destroyed":""}"><div><strong>${escapeHtml(u.name)}</strong><small>${u.points} pts · Size ${u.size??"—"}${u.hero?" · Hero":""}${u.wizard?" · Wizard":""}${u.priest?" · Priest":""}${u.destroyed?" · DESTROYED":""}</small>${heroEnhancementText(u).length?`<small class="notice">${heroEnhancementText(u).map(escapeHtml).join(" · ")}</small>`:""}${renderConfirmedWarscroll(u)}</div><div class="status-controls"><div class="status-picker"><select aria-label="Choose status for ${escapeHtml(u.name)}" data-add-status="${u.id}"><option value="">Add status effect…</option>${select}</select><button type="button" class="secondary" data-add-status-button="${u.id}">ADD</button><div class="status-chips">${chips||'<small class="notice">No active statuses</small>'}</div>${control}</div></div></div>`;
  }).join(""):'<div class="empty">There are no units in this army.</div>';
- document.querySelectorAll("[data-status]").forEach(el=>el.addEventListener("change",()=>{
-  const unit=state.units.find(u=>u.id===Number(el.dataset.status));
-  if(unit){unit.status=el.value;if(unit.status!=="control_score")unit.controlScore="";renderConfirmedArmy()}
+ document.querySelectorAll("[data-add-status-button]").forEach(el=>el.addEventListener("click",()=>{
+  const unit=state.units.find(u=>u.id===Number(el.dataset.addStatusButton));
+  const select=document.querySelector(`[data-add-status="${el.dataset.addStatusButton}"]`);
+  if(unit&&select?.value){unit.statuses=unitStatusList(unit);unit.statuses.push(select.value);unit.status="";renderConfirmedArmy();}
+ }));
+ document.querySelectorAll("[data-remove-status]").forEach(el=>el.addEventListener("click",()=>{
+  const unit=state.units.find(u=>u.id===Number(el.dataset.removeStatus));
+  if(unit){unit.statuses=unitStatusList(unit).filter(s=>s!==el.dataset.value);if(el.dataset.value==="control_score")unit.controlScore="";unit.status="";renderConfirmedArmy();}
  }));
  document.querySelectorAll("[data-control-score]").forEach(el=>el.addEventListener("input",()=>{
   const unit=state.units.find(u=>u.id===Number(el.dataset.controlScore));
@@ -13359,7 +13876,7 @@ function renderConfirmedArmy(){
  }));
 }
 function exportConfirmedArmy(){
- const lines=["AGE OF SIGMAR ARMY ROSTER",`${state.alliance} — ${state.faction}`,`Battle formation: ${state.formation||"Not selected"}`,`Spell lore: ${state.spellLore||"None selected"}`,`Prayer lore: ${state.prayerLore||"None selected"}`,`Manifestation lore: ${state.manifestationLore||"None selected"}`,`Faction terrain: ${state.factionTerrain||"Not selected"}`,`Points limit: ${state.points}`,"",...state.units.map(u=>`${u.name} — ${u.points} pts${u.size?" — Unit size: "+u.size:""}${u.hero?" — Hero":""}${u.wizard?" — Wizard":""}${u.priest?" — Priest":""}${u.status?" — Status: "+(statusOptions.find(s=>s[0]===u.status)?.[1]||u.status):""}${u.status==="control_score"&&u.controlScore!==""?" ("+u.controlScore+")":""}`),"",`Formation cost: ${formationCost()} pts`,`Faction terrain cost: ${factionTerrainCost()} pts`,`TOTAL: ${state.units.reduce((a,u)=>a+u.points,0)+formationCost()+factionTerrainCost()} pts`];
+ const lines=["AGE OF SIGMAR ARMY ROSTER",`${state.alliance} — ${state.faction}`,`Battle formation: ${state.formation||"Not selected"}`,`Spell lore: ${state.spellLore||"None selected"}`,`Prayer lore: ${state.prayerLore||"None selected"}`,`Manifestation lore: ${state.manifestationLore||"None selected"}`,`Faction terrain: ${state.factionTerrain?state.factionTerrain+" ("+factionTerrainCost()+" pts)":"Not selected"}`,`Heroic Trait: ${state.heroicTraitName?state.heroicTraitName+" — "+(state.units.find(u=>String(u.id)===String(state.heroicTraitHeroId))?.name||"Unassigned"):"Not selected"}`,`Artefact of Power: ${state.artefactName?state.artefactName+" — "+(state.units.find(u=>String(u.id)===String(state.artefactHeroId))?.name||"Unassigned"):"Not selected"}`,`Points limit: ${state.points}`,"",...state.units.map(u=>`${u.name} — ${u.points} pts${u.size?" — Unit size: "+u.size:""}${u.hero?" — Hero":""}${u.wizard?" — Wizard":""}${u.priest?" — Priest":""}${unitStatusList(u).length?" — Statuses: "+unitStatusList(u).map(s=>statusOptions.find(o=>o[0]===s)?.[1]||s).join(", ")+(unitStatusList(u).includes("control_score")&&u.controlScore!==""?" ("+u.controlScore+")":""):""}`),"",`Formation cost: ${formationCost()} pts`,`Faction terrain cost: ${factionTerrainCost()} pts`,`TOTAL: ${state.units.reduce((a,u)=>a+u.points,0)+formationCost()+factionTerrainCost()} pts`];
  const blob=new Blob([lines.join("\\n")],{type:"text/plain"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="age-of-sigmar-confirmed-army.txt";a.click();URL.revokeObjectURL(a.href);
 }
@@ -13522,10 +14039,19 @@ $("confirmArmy").onclick=()=>{
  if(!state.units.length){alert("Add at least one unit before confirming your army.");return}
  const neaveIssue=neaveRegimentValidation();
  if(neaveIssue){alert(neaveIssue);return}
+ if(state.faction==="Daughters of Khaine"){
+  const dokIssue=dokRegimentValidation();
+  if(dokIssue){alert(dokIssue);return}
+ }
  renderConfirmedArmy()
 };
 $("backToBuilder").onclick=()=>{$("confirmedScreen").classList.add("hidden");$("builderScreen").classList.remove("hidden")};
-$("exportConfirmed").onclick=exportConfirmedArmy;
+$("exportConfirmed").onclick=exportConfirmedArmy; $("exportConfirmedPdf").onclick=exportRosterAsPdf;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-roll-unit][data-roll-weapon]");if(b)openWeaponDice(b.dataset.rollUnit,b.dataset.rollWeapon);});
+$("rollHitDice").onclick=rollWeaponHits;$("rollWoundDice").onclick=rollWeaponWounds;
+$("resetWeaponDice").onclick=()=>{if(activeWeaponRoll)openWeaponDice(activeWeaponRoll.unit.id,(activeWeaponRoll.unit.details?.weapons||[]).indexOf(activeWeaponRoll.weapon));};
+$("closeWeaponDice").onclick=closeWeaponDice;$("weaponDiceOverlay").addEventListener("click",e=>{if(e.target===$("weaponDiceOverlay"))closeWeaponDice();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("weaponDiceOverlay").classList.contains("open"))closeWeaponDice();});
 $("catalogSearch").addEventListener("input",renderAvailableUnits);
 function goHome(){
  ["builderScreen","confirmedScreen","rosterUpdaterScreen","updaterScreen","newRecruitImportScreen"].forEach(id=>$(id)?.classList.add("hidden"));
@@ -13545,7 +14071,7 @@ $("addRegiment").addEventListener("click",event=>{
  catch(error){console.error("Could not create regiment:",error);alert("Regiment error: "+(error&&error.message?error.message:String(error)));}
 });
 $("clearRoster").onclick=()=>{if((state.units.length||state.regiments.length)&&confirm("Remove all units and regiments from this roster?")){state.units=[];state.regiments=[];state.activeRegimentId=null;state.pendingAddToRegimentId=null;state.regimentHeroPickerFor=null;renderAvailableUnits();renderRoster()}};
-$("resetSetup").onclick=()=>{state={alliance:null,faction:null,formation:null,spellLore:null,prayerLore:null,manifestationLore:null,factionTerrain:null,points:2000,pointsChosen:false,units:[],regiments:[],activeRegimentId:null,pendingAddToRegimentId:null,regimentHeroPickerFor:null};$("factionSection").classList.add("hidden");$("formationSection").classList.add("hidden");$("loreSection").classList.add("hidden");$("pointsSection").classList.add("hidden");renderAlliances();updateEnter()};
+$("resetSetup").onclick=()=>{state={alliance:null,faction:null,formation:null,spellLore:null,prayerLore:null,manifestationLore:null,factionTerrain:null,points:2000,pointsChosen:false,units:[],regiments:[],activeRegimentId:null,pendingAddToRegimentId:null,regimentHeroPickerFor:null,heroicTraitName:null,heroicTraitHeroId:null,artefactName:null,artefactHeroId:null};$("factionSection").classList.add("hidden");$("formationSection").classList.add("hidden");$("loreSection").classList.add("hidden");$("pointsSection").classList.add("hidden");renderAlliances();updateEnter()};
 
 function openRosterExportChoice(){
  const modal=$("exportChoiceModal");
@@ -13557,7 +14083,7 @@ function closeRosterExportChoice(){
  $("exportChoiceModal")?.classList.remove("open");
 }
 function exportRosterAsText(){
- const lines=["AGE OF SIGMAR ARMY ROSTER",`${state.alliance} — ${state.faction}`,`Battle formation: ${state.formation||"Not selected"}`,`Spell lore: ${state.spellLore||"None selected"}`,`Prayer lore: ${state.prayerLore||"None selected"}`,`Manifestation lore: ${state.manifestationLore||"None selected"}`,`Faction terrain: ${state.factionTerrain||"Not selected"}`,`Points limit: ${state.points}`,"",...state.units.map(u=>`${u.name} — ${u.points} pts${u.size ? " — Unit size: "+u.size : ""}${u.hero ? " — Hero" : ""}${u.isUnit ? " — Unit" : ""}`),``,`Formation cost: ${formationCost()} pts`,`Faction terrain cost: ${factionTerrainCost()} pts`,`TOTAL: ${state.units.reduce((a,u)=>a+u.points,0)+formationCost()+factionTerrainCost()} pts`];
+ const lines=["AGE OF SIGMAR ARMY ROSTER",`${state.alliance} — ${state.faction}`,`Battle formation: ${state.formation||"Not selected"}`,`Spell lore: ${state.spellLore||"None selected"}`,`Prayer lore: ${state.prayerLore||"None selected"}`,`Manifestation lore: ${state.manifestationLore||"None selected"}`,`Faction terrain: ${state.factionTerrain?state.factionTerrain+" ("+factionTerrainCost()+" pts)":"Not selected"}`,`Points limit: ${state.points}`,"",...state.units.map(u=>`${u.name} — ${u.points} pts${u.size ? " — Unit size: "+u.size : ""}${u.hero ? " — Hero" : ""}${u.isUnit ? " — Unit" : ""}`),``,`Formation cost: ${formationCost()} pts`,`Faction terrain cost: ${factionTerrainCost()} pts`,`TOTAL: ${state.units.reduce((a,u)=>a+u.points,0)+formationCost()+factionTerrainCost()} pts`];
  const blob=new Blob([lines.join("\n")],{type:"text/plain"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");a.href=url;a.download="age-of-sigmar-roster.txt";a.click();
@@ -13600,7 +14126,7 @@ function rosterPdfUnitCard(unit, roleLabel){
  const sourceBits=[d.sourcePage?`Source page ${d.sourcePage}`:"",d.sourceNotes||""].filter(Boolean);
  const sourceHtml=sourceBits.length?`<p class="source-note">${sourceBits.map(rosterPdfEscape).join(" · ")}</p>`:"";
  const hasDetails=stats||weaponHtml||abilityHtml||keywordHtml||sourceHtml;
- const status=unit.status?(statusOptions.find(s=>s[0]===unit.status)?.[1]||unit.status)+(unit.status==="control_score"&&unit.controlScore!==""?` (${unit.controlScore})`:""):"";
+ const statusList=unitStatusList(unit);const status=statusList.map(s=>statusOptions.find(o=>o[0]===s)?.[1]||s).join(", ")+(statusList.includes("control_score")&&unit.controlScore!==""?` (${unit.controlScore})`:"");
  return `<article class="unit-card">
   <div class="unit-head"><div><div class="unit-role">${rosterPdfEscape(roleLabel|| (unit.hero?"HERO":"UNIT"))}</div><h3>${rosterPdfEscape(unit.name)}</h3><p class="unit-meta">${Number(unit.points)||0} pts${unit.size!=null?` · Unit size ${rosterPdfEscape(unit.size)}`:""}${unit.baseDimensions?` · Base ${rosterPdfEscape(unit.baseDimensions)}`:""}${unit.reinforced?" · Reinforced":""}${status?` · ${rosterPdfEscape(status)}`:""}</p></div><div class="unit-points">${Number(unit.points)||0}<small>PTS</small></div></div>
   ${hasDetails?`${stats}${weaponHtml}${abilityHtml}${keywordHtml}${sourceHtml}`:'<p class="missing">No warscroll details are available for this unit in the current catalogue.</p>'}
@@ -13766,6 +14292,14 @@ Object.entries(LUMINETH_REGIMENT_RULES).forEach(([key,rule])=>{
  });
 });
 const r=LUMINETH_DATA.rules;
+window.PIGGY_FACTION_TERRAIN_PROFILES=window.PIGGY_FACTION_TERRAIN_PROFILES||{};
+window.PIGGY_FACTION_TERRAIN_PROFILES[faction]=window.PIGGY_FACTION_TERRAIN_PROFILES[faction]||{};
+const shrineOption=(r.armyOptions||[]).find(x=>x.Type==="Faction Terrain"&&x.Name==="Shrine Luminor");
+window.PIGGY_FACTION_TERRAIN_PROFILES[faction]["Shrine Luminor"]={
+ points:Number(shrineOption?.Points??0),
+ stats:{Move:"—",Health:12,Save:"3+",Control:"—",Universal:"Cover; Impassable"},
+ abilities:(r.terrain||[]).map(x=>({name:x.AbilityName,timing:x.Timing,declaration:x.Declaration,effect:x.Effect,universal:x.UniversalTerrainAbilities}))
+};
 const old=(formations[faction]||[]);
 formations[faction]=r.formations.map(x=>({name:x.BattleFormationName,points:Number(x.Points)||0,ability:x.AbilityName,effect:x.EffectAndRules,timing:x.Timing,notes:x.Notes}));
 const oldTerrain=factionTerrain[faction]||[];
@@ -13808,6 +14342,197 @@ renderFactionTerrain=function(){oldFactionTerrain();panel();};
 
 
 
+
+
+<script>
+(function(){
+ const byId=id=>document.getElementById(id);
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const overlay=byId("armyReferenceOverlay"),content=byId("armyReferenceContent"),title=byId("armyReferenceTitle");
+ if(!overlay||!content||!title)return;
+ const empty=msg=>`<div class="army-reference-empty">${esc(msg)}</div>`;
+ const item=(name,meta,body)=>`<article class="army-reference-item"><h3>${esc(name||"Unnamed rule")}</h3>${meta?`<div class="army-reference-meta">${esc(meta)}</div>`:""}${body||""}</article>`;
+ const para=(label,value)=>value?`<p><b>${esc(label)}:</b> ${esc(value)}</p>`:"";
+ function rulesForFaction(){if(state.faction==="Lumineth Realm-lords"&&typeof LUMINETH_DATA!=="undefined")return LUMINETH_DATA.rules||{};if(state.faction==="Daughters of Khaine")return window.DOK_RULES||{};return {};}
+ function showTraits(){
+  if(state.faction==="Daughters of Khaine"){
+   const r=rulesForFaction();
+   return (r.battleTraits||[]).map(x=>item(x.name,x.timing,para("Declare",x.declare)+para("Effect",x.effect))).join("")||empty("Daughters of Khaine battle traits have not been loaded.");
+  }
+  if(state.faction==="Lumineth Realm-lords"){
+   const runes=[
+    {name:"Varinor, Rune of Strength",base:"Pick up to 2 friendly Lumineth Realm-lords units for each instance of this rune depicted on your battle scripture to be the targets. Add 1 to run rolls and charge rolls for each target. In addition, the following enhanced effects apply:",enhanced:[
+     "While Ydrilqi, Rune of the River is depicted on your battle scripture, add 1 to wound rolls for each target’s combat attacks.",
+     "While Orealí, Rune of the Wind is depicted on your battle scripture, each target can use Shoot and/or Charge abilities even if it used a Retreat ability in the same turn."
+    ]},
+    {name:"Alaithi, Rune of the Mountain",base:"Pick up to 2 friendly Lumineth Realm-lords units for each instance of this rune depicted on your battle scripture to be the targets. Each target has Ward (5+). In addition, the following enhanced effects apply:",enhanced:[
+     "While Varinor, Rune of Strength is depicted on your battle scripture, the targets’ melee weapons have Anti-charge (+1 Rend).",
+     "While Ydrilqi, Rune of the River is depicted on your battle scripture, subtract 1 from wound rolls for attacks made by enemy units while they are in combat with any of the targets."
+    ]},
+    {name:"Ydrilqi, Rune of the River",base:"Pick up to 2 friendly Lumineth Realm-lords units for each instance of this rune depicted on your battle scripture to be the targets. Subtract 2 from charge rolls for enemy units while they are within 12” of any of the targets. In addition, the following enhanced effects apply:",enhanced:[
+     "While Alaithi, Rune of the Mountain is depicted on your battle scripture, ignore negative modifiers to hit rolls and wound rolls for attacks made by the targets.",
+     "If Orealí, Rune of the Wind is depicted on your battle scripture, each target can immediately move up to 3”. They can pass through the combat ranges of enemy units and can end that move in combat."
+    ]},
+    {name:"Orealí, Rune of the Wind",base:"Pick up to 2 friendly Lumineth Realm-lords units for each instance of this rune depicted on your battle scripture to be the targets. Subtract 1 from hit rolls for attacks made by enemy units while they are in combat with any of the targets. In addition, the following enhanced effects apply:",enhanced:[
+     "While Varinor, Rune of Strength is depicted on your battle scripture, add 4” to each target’s Move characteristic.",
+     "While Alaithi, Rune of the Mountain is depicted on your battle scripture, add 5 to each target’s control score."
+    ]},
+    {name:"Thalari, Rune of the Zenith",base:"Add 2 to casting rolls for friendly Lumineth Realm-lords WIZARDS. In addition, if you have 4 or more unique runes depicted on your battle scripture, add 4” to the Move characteristic of friendly Lumineth Realm-lords units and friendly Lumineth Realm-lords units’ attacks score critical hits on unmodified hit rolls of 5+.",enhanced:[]}
+   ];
+   const runeCards=runes.map(r=>item(r.name,"Rune effect",`<p>${esc(r.base)}</p>${r.enhanced.length?`<h4>Enhanced effects</h4>${r.enhanced.map(x=>`<p>• ${esc(x)}</p>`).join("")}`:""}`)).join("");
+   return item("Depict Rune","Once Per Battle Round (Army), Start of Battle Round",
+    "<p><b>Battle trait:</b> Lumineth Realm-lords armies can use the following ability.</p>"+
+    "<p><b>Effect:</b> Pick 1 of the following runes to depict on your battle scripture. The effect and conditional enhanced effects of that rune last for the rest of the battle round. Each rune remains on your battle scripture for the rest of the battle or until it is removed or replaced by another ability.</p>"+
+    runeCards+
+    "<p><b>Designer’s Note:</b> The runes you have inscribed in each battle round can be noted on a piece of paper to keep track of which are currently depicted on your battle scripture. Feel free to note them by type (Strength, River, Mountain etc.), by initial (each has a different first letter), or draw each rune.</p>"
+   );
+  }
+  const list=rulesForFaction().battleTraits||[];
+  return list.length?list.map(x=>item(x.TraitOrRuneName,x.Timing,para("Rules",x.EffectAndRules)+para("Notes",x.Notes))).join(""):empty("Battle trait details are not currently loaded for this faction.");
+ }
+ function showFormation(){const list=formations?.[state.faction]||[];const selected=list.find(x=>String(x.name).toLowerCase()===String(state.formation||"").toLowerCase());if(state.faction==="Daughters of Khaine"){const r=rulesForFaction();const entries=(r.formations||[]).filter(x=>!selected||x.name===selected.name);return entries.length?entries.map(x=>item(x.name,x.timing,para("Ability",x.ability)+para("Used by",x.usedBy)+para("Declare",x.declare)+para("Effect",x.effect))).join(""):empty("Select a Daughters of Khaine battle formation to view its rules.");}return selected?item(selected.name,selected.timing||"Battle formation",para("Ability",selected.ability)+para("Declare",selected.declare)+para("Effect",selected.effect)+para("Notes",selected.notes)):empty("The selected battle formation's full rules are not available in the current catalogue.");}
+ function showLores(){
+  const rules=rulesForFaction(),sections=[],spellName=state.spellLore||"",prayerName=state.prayerLore||"",manifestName=state.manifestationLore||"";
+  if(state.faction==="Daughters of Khaine"){
+   const chosenSpell=(rules.spellLores||[]).filter(x=>!spellName||spellName===x.name);
+   const chosenPrayer=(rules.prayerLores||[]).filter(x=>!prayerName||prayerName===x.name);
+   const chosenManifest=(rules.manifestationLores||[]).filter(x=>!manifestName||manifestName===x.name);
+   chosenSpell.forEach(l=>sections.push(item(l.name,"Spell lore",(l.spells||[]).map(x=>item(x.name,`Casting ${x.value} · ${x.timing} · ${x.keywords}`,para("Declare",x.declare)+para("Effect",x.effect))).join(""))));
+   chosenPrayer.forEach(l=>sections.push(item(l.name,"Prayer lore",(l.prayers||[]).map(x=>item(x.name,`Chanting ${x.value} · ${x.timing} · ${x.keywords}`,para("Declare",x.declare)+para("Effect",x.effect))).join(""))));
+   chosenManifest.forEach(l=>sections.push(item(l.name,"Manifestation lore",(l.manifestations||[]).map(x=>item(x.name,`Casting ${x.value} · ${x.timing} · ${x.keywords}`,para("Declare",x.declare)+para("Effect",x.effect))).join(""))));
+   return sections.length?sections.join(""):empty("No Daughters of Khaine lores were selected for this army.");
+  }
+  const spells=(rules.spellLores||[]).filter(x=>!spellName||spellName===x.name),prayers=(rules.prayerLores||[]).filter(x=>!prayerName||prayerName===x.name);
+  spells.forEach(l=>sections.push(item(l.name,"Spell lore",(l.spells||[]).map(s=>item(s.SpellName,`Casting ${s.CastingValue||"—"} · ${s.Timing||""}`,para("Keywords",s.Keywords)+para("Declaration",s.Declaration)+para("Effect",s.Effect))).join(""))));
+  prayers.forEach(l=>sections.push(item(l.name,"Prayer lore",(l.prayers||[]).map(s=>item(s.PrayerName||s.name,`${s.CastingValue||s.ChantingValue||""} · ${s.Timing||""}`,para("Keywords",s.Keywords)+para("Declaration",s.Declaration)+para("Effect",s.Effect))).join(""))));
+  if(spellName&&!spells.length)sections.push(item(spellName,"Selected spell lore",empty("Lore selected; full spell details are not loaded for this faction.")));
+  if(prayerName&&!prayers.length)sections.push(item(prayerName,"Selected prayer lore",empty("Lore selected; full prayer details are not loaded for this faction.")));
+  if(manifestName)sections.push(item(manifestName,"Manifestation lore","<p>Manifestation details are available in the faction rules catalogue where supplied.</p>"));
+  return sections.length?sections.join(""):empty("No spell or prayer lore was selected for this army.");
+ }
+ function showHeroic(){const list=rulesForFaction().heroicTraits||[];return list.length?list.map(x=>item(x.name,x.timing,para("Declare",x.declare)+para("Effect",x.effect))).join(""):empty("Heroic trait details are not loaded for this faction.");}
+ function showArtefacts(){const list=rulesForFaction().artefacts||[];return list.length?list.map(x=>item(x.name,x.timing,para("Declare",x.declare)+para("Effect",x.effect))).join(""):empty("Artefact details are not loaded for this faction.");}
+ function showTactics(){const list=rulesForFaction().battleTactics||[];return list.length?list.map(x=>item(x.name||x.BattleTacticName,x.timing||x.Timing,para("Declare",x.declaration||x.Declaration)+para("Effect",x.effect||x.EffectAndRules))).join(""):empty("Battle tactics have not yet been added to the faction catalogue. This panel is ready for the battle tactics source material.");}
+ function showCommands(){
+  const groups=[
+   {phase:"Enemy Hero Phase",commands:[
+    {name:"Magical Intervention",cp:"1CP",timing:"Enemy Hero Phase",body:"<p><b>Declare:</b> Pick a friendly <b>WIZARD</b> or <b>PRIEST</b> to use this ability.</p><p><b>Effect:</b> That friendly unit can use a <b>SPELL</b> or <b>PRAYER</b> ability (as appropriate) as if it were your hero phase. If you do so, subtract 1 from casting rolls or chanting rolls made as part of that ability.</p>"}
+   ]},
+   {phase:"Your Hero Phase",commands:[
+    {name:"Sacred Rites",cp:"2CP",timing:"Your Hero Phase",body:"<p><b>Declare:</b> Pick a friendly <b>PRIEST</b> to use this ability, then make a <b>chanting roll</b> of D6. On an unmodified chanting roll of 1, remove 1 ritual point from that <b>PRIEST</b> instead of D3.</p><p><b>Effect:</b> Give a number of ritual points to the <b>PRIEST</b> equal to the unmodified chanting roll and do not reset the <b>PRIEST’s</b> ritual points to 0.</p><p><b>Keywords:</b> PRAYER, UNLIMITED</p>"}
+   ]},
+   {phase:"Any Hero Phase",commands:[
+    {name:"Rally",cp:"1CP",timing:"Any Hero Phase",body:"<p><b>Declare:</b> Pick a friendly unit that is <b>not in combat</b> to use this ability.</p><p><b>Effect:</b> Make 6 <b>rally rolls</b> of D6. For each 4+, you receive 1 <b>rally point</b>. Rally points can be spent in the following ways:</p><ul><li>For each rally point spent, <b>Heal (1)</b> that unit.</li><li>You can spend a number of rally points equal to the <b>Health</b> characteristic of that unit to <b>return a slain model</b> to that unit.</li></ul><p>You can spend the rally points in any combination of the above. Unspent rally points are then lost.</p>"}
+   ]},
+   {phase:"Reaction — You declared a RUN ability",commands:[
+    {name:"At the Double",cp:"1CP",timing:"Reaction: You declared a RUN ability",body:"<p><b>Used By:</b> The unit using that <b>RUN</b> ability.</p><p><b>Effect:</b> Do not make a <b>run roll</b> as part of that <b>RUN</b> ability. Instead, add 6” to that unit’s <b>Move</b> characteristic to determine the distance each model in that unit can move as part of that <b>RUN</b> ability.</p>"}
+   ]},
+   {phase:"Enemy Movement Phase",commands:[
+    {name:"Redeploy",cp:"1CP",timing:"Enemy Movement Phase",body:"<p><b>Declare:</b> Pick a friendly unit that is <b>not in combat</b> to use this ability.</p><p><b>Effect:</b> Each model in that unit can move up to D6”. That move <b>cannot</b> pass through or end within the combat range of an enemy unit.</p>"}
+   ]},
+   {phase:"Enemy Shooting Phase",commands:[
+    {name:"Covering Fire",cp:"1CP",timing:"Enemy Shooting Phase",body:"<p><b>Declare:</b> Pick a friendly unit that did not use a <b>RUN</b> ability this turn and that is <b>not in combat</b> to use this ability, then pick the closest enemy unit (to that unit) that can be picked as the target of shooting attacks to be the target.</p><p>You cannot pick <b>MANIFESTATIONS</b> or faction terrain features as the target of this ability.</p><p><b>Effect:</b> Resolve shooting attacks for the unit using this ability against the target. You must subtract 1 from the hit rolls for those attacks.</p><p><b>Keywords:</b> ATTACK, SHOOT</p>"}
+   ]},
+   {phase:"Enemy Charge Phase",commands:[
+    {name:"Counter-charge",cp:"2CP",timing:"Enemy Charge Phase",body:"<p><b>Declare:</b> Pick a friendly unit that is <b>not in combat</b> to use this ability.</p><p><b>Effect:</b> That unit can use a <b>CHARGE</b> ability as if it were your charge phase.</p>"}
+   ]},
+   {phase:"Reaction — You declared a CHARGE ability",commands:[
+    {name:"Forward to Victory",cp:"1CP",timing:"Reaction: You declared a CHARGE ability",body:"<p><b>Used By:</b> The unit using that <b>CHARGE</b> ability.</p><p><b>Effect:</b> You can re-roll the <b>charge roll</b>.</p>"}
+   ]},
+   {phase:"Reaction — You declared an ATTACK ability",commands:[
+    {name:"All-out Attack",cp:"1CP",timing:"Reaction: You declared an ATTACK ability",body:"<p><b>Used By:</b> The unit using that <b>ATTACK</b> ability.</p><p><b>Effect:</b> Add 1 to <b>hit rolls</b> for attacks made as part of that <b>ATTACK</b> ability. This also affects weapons that have the <b>Companion</b> weapon ability. For the rest of the turn, subtract 1 from <b>save rolls</b> for the unit using this ability.</p>"}
+   ]},
+   {phase:"Reaction — Opponent declared an ATTACK ability",commands:[
+    {name:"All-out Defence",cp:"1CP",timing:"Reaction: Opponent declared an ATTACK ability",body:"<p><b>Used By:</b> A unit targeted by that <b>ATTACK</b> ability.</p><p><b>Effect:</b> Add 1 to <b>save rolls</b> for that unit until that <b>ATTACK</b> ability has been resolved.</p>"}
+   ]},
+   {phase:"End of Any Turn",commands:[
+    {name:"Power Through",cp:"1CP",timing:"End of Any Turn",body:"<p><b>Declare:</b> Pick a friendly unit that charged this turn to use this ability, then you must pick an enemy unit in combat with it to be the target. The target must have a lower <b>Health</b> characteristic than the unit using this ability.</p><p><b>Effect:</b> Inflict D3 mortal damage on the target. Then, the unit using this ability can move a distance up to its <b>Move</b> characteristic. It can pass through and end that move within the combat ranges of enemy units that were in combat with it at the start of the move, but not those of other enemy units. It does not have to end the move in combat.</p><p><b>Keywords:</b> MOVE</p>"}
+   ]}
+  ];
+  return groups.map((g,gi)=>`<details class="universal-command-group"${gi===0?"":""}><summary><span>${esc(g.phase)}</span><small>${g.commands.length} command${g.commands.length===1?"":"s"}</small></summary><div class="universal-command-list">${g.commands.map(c=>`<details class="universal-command-card"><summary><span>${esc(c.name)}</span><b>${esc(c.cp)}</b></summary><div class="universal-command-body"><div class="army-reference-meta">${esc(c.timing)}</div>${c.body}</div></details>`).join("")}</div></details>`).join("");
+ }
+ const panels={traits:["Battle Traits",showTraits],formation:["Battle Formation",showFormation],heroic:["Heroic Traits",showHeroic],artefacts:["Artefacts of Power",showArtefacts],lores:["Lores",showLores],tactics:["Battle Tactics",showTactics],commands:["Universal Commands",showCommands]};
+ function open(key){const p=panels[key];if(!p)return;title.textContent=p[0];content.innerHTML=p[1]();overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+ function close(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+ document.querySelectorAll("[data-army-panel]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.armyPanel)));
+ byId("closeArmyReference").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("open"))close();});
+})();
+</script>
+<script>
+// Daughters of Khaine rules transcribed from the user's supplied battletome photographs.
+window.DOK_RULES={
+ battleTraits:[
+  {name:"Anointed Ritualist",timing:"Start of First Battle Round",declare:"If there are no friendly anointed units on the battlefield, pick a friendly non-Unique Daughters of Khaine Hero on the battlefield to be the target.",effect:"The target is anointed for the rest of the battle, even if it has been destroyed. Friendly anointed units on the battlefield treat Exalted abilities on the warscrolls of friendly anointed units that have been destroyed as if they were on their warscrolls."},
+  {name:"Bloody Succession",timing:"Passive",declare:"",effect:"Each time a friendly anointed unit is destroyed, after removing it from play, you can immediately use the 'Anointed Ritualist' ability as if it were the start of the first battle round."},
+  {name:"Strident War Cry",timing:"Once Per Turn (Army), Reaction: You declared a CHARGE ability for an anointed unit",declare:"Used By: That anointed unit. Pick a friendly non-Hero Daughters of Khaine unit that is not in combat, is wholly within 12\" of that anointed unit and has not charged this turn to be the target.",effect:"If that anointed unit charges, after that CHARGE ability has been resolved, the target can immediately use the CHARGE ability even if it is not your charge phase. In addition, you can re-roll charge rolls for the target for the rest of the phase."},
+  {name:"Blood Rites",timing:"Passive",declare:"",effect:"You perform a blood rite each time: an enemy unit is destroyed and any damage points were allocated to that unit by a friendly anointed unit's combat attacks in the same turn; a friendly anointed unit is destroyed; a friendly unit contesting an objective you control is destroyed; an enemy unit is destroyed by a friendly Daughters of Khaine unit's attacks and any models in that enemy unit were contesting an objective you do not control in the same phase; or a unit (friendly or enemy) is destroyed and it was within 3\" of a Place of Power at the start of the phase."},
+  {name:"Blessings of Khaine",timing:"Once Per Turn (Army), End of Any Turn",declare:"You can only use this ability if you performed any blood rites this turn.",effect:"Pick 1 of the following blessings that is not active. That blessing is active. While a blessing is active, its effect applies to friendly Daughters of Khaine units. The effects of more than 1 blessing can apply to a unit at the same time. Ruthlessness: Add 1 to hit rolls for those units' combat attacks. Hatred: Add 1 to wound rolls for those units' combat attacks. Haste: Add 3\" to those units' Move characteristic. Zeal: If those units charged in the same turn, they have WARD (5+) for the rest of the turn. Shadow: Subtract 1 from hit rolls for shooting attacks that target those units. Cruelty: Those units can use CHARGE and/or SHOOT abilities even if they have used a RETREAT ability in the same turn. Clarity: Add 1 to chanting rolls and casting rolls for those units."}
+ ],
+ formations:[
+  {name:"Coven of Blood",ability:"The Breath of Khaine",timing:"Passive",declare:"",effect:"While each model in a friendly Daughters of Khaine unit is contesting an objective you control, those models are not visible to enemy models more than 9\" away."},
+  {name:"Cold-Hearted Murderers",ability:"Bloody-Handed Worshippers",timing:"Reaction: You declared a FIGHT ability for an anointed unit",usedBy:"That anointed unit.",declare:"Pick a friendly non-Hero Daughters of Khaine unit that has not used a FIGHT ability this turn and is within that anointed unit's combat range to be the target.",effect:"The target can use a FIGHT ability immediately after the FIGHT ability used by that anointed unit has been resolved. If it is picked to do so, the target's melee weapons have Crit (Auto-wound) for the rest of the turn. If its melee weapons already have Crit (Auto-wound), they have Crit (Mortal) for the rest of the turn instead."},
+  {name:"Fervent Ritualists",ability:"Final Frenzy",timing:"Once Per Turn (Army), End of Any Turn",declare:"Pick each friendly Daughters of Khaine unit contesting an objective to be the targets.",effect:"Return up to D3 slain models to each target that has a Health characteristic of up to 2. Return up to 1 slain model to each target that has a Health characteristic of 3 or more."},
+  {name:"Frenzied Devotees",ability:"Heretic's Bane",timing:"Once Per Turn (Army), Start of Enemy Turn",declare:"Pick an enemy WIZARD or PRIEST on the battlefield to be the target.",effect:"Roll a dice for each objective you control. For each 3+, subtract 1 from casting rolls and chanting rolls for the target for the rest of the turn."}
+ ],
+ heroicTraits:[
+  {name:"Shadow-Blooded",timing:"Reaction: You declared the Redeploy command for a Daughters of Khaine unit wholly within 12\" of this unit",declare:"",effect:"If you roll a 1–3 when determining the distance that unit can move, you can use a value of 4 instead."},
+  {name:"Hand of Khaine",timing:"Any Combat Phase",declare:"Pick an enemy HERO in combat with this unit to be the target.",effect:"Roll 2D6. If the roll exceeds the target's Health characteristic, it is automatically destroyed. If the target is destroyed by this ability, this unit can use 2 FIGHT abilities this phase. After the first is used, however, this unit has STRIKE-LAST for the rest of the turn."},
+  {name:"Murderous Duelist",timing:"Any Combat Phase",declare:"Pick an enemy unit that has no more than 1 model and is in combat with this unit to be the target.",effect:"Roll 2D6. If the roll equals or exceeds the target's Control characteristic, for the rest of the turn, if this unit is in combat with the target when the target is picked to use a FIGHT ability, all of the target's attacks must target this unit."}
+ ],
+ artefacts:[
+  {name:"Crimson Draught",timing:"Passive",declare:"",effect:"You can re-roll charge rolls for this unit."},
+  {name:"Darkling Elixir",timing:"End of Your Turn",declare:"Pick a visible friendly Daughters of Khaine unit wholly within 12\" of this unit to be the target.",effect:"Roll a dice. On a 3+, the target can immediately use the RETREAT ability as if it were your movement phase."},
+  {name:"Witchbrew",timing:"Your Hero Phase",declare:"Pick a visible friendly non-Unique Daughters of Khaine unit wholly within 12\" of this unit to be the target.",effect:"Roll a dice. On a 3+, ignore negative modifiers to save rolls for the target until the start of your next turn."}
+ ],
+ spellLores:[{name:"Lore of Shadows",spells:[
+  {name:"Steed of Shadows",value:"6",timing:"Your Hero Phase",keywords:"SPELL, UNLIMITED",declare:"Pick a friendly Daughters of Khaine WIZARD to cast this spell, pick a visible friendly Daughters of Khaine unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",effect:"The target can use CHARGE abilities this turn even if it used a RUN ability in the same turn."},
+  {name:"Mindrazor",value:"7",timing:"Your Hero Phase",keywords:"SPELL",declare:"Pick a friendly Daughters of Khaine WIZARD to cast this spell, pick a visible friendly Daughters of Khaine unit wholly within 12\" of them to be the target, then make a casting roll of 2D6.",effect:"The target's melee weapons have Charge (+1 Damage) until the start of your next turn."},
+  {name:"Black Horror of Ulgu",value:"6",timing:"Your Hero Phase",keywords:"SPELL",declare:"Pick a friendly Daughters of Khaine WIZARD to cast this spell, pick a point on the battlefield within 18\" of them, pick up to 3 enemy units within 3\" of that point to be the targets, then make a casting roll of 2D6.",effect:"The targets cannot use RUN abilities until the start of your next turn."}
+ ]}],
+ prayerLores:[{name:"Prayers of the Khainite Cult",prayers:[
+  {name:"Catechism of Murder",value:"3",timing:"Your Hero Phase",keywords:"PRAYER, UNLIMITED",declare:"Pick a friendly Daughters of Khaine PRIEST to chant this prayer, pick a visible friendly Daughters of Khaine unit wholly within 12\" of them to be the target, then make a chanting roll of D6.",effect:"The target's melee weapons have Crit (Auto-wound) until the start of your next turn. In addition, if the chanting roll was 7+, the target's combat attacks score critical hits on unmodified hit rolls of 5+ until the start of your next turn."},
+  {name:"Covenant of the Iron Heart",value:"3",timing:"Your Hero Phase",keywords:"PRAYER",declare:"Pick a friendly Daughters of Khaine PRIEST to chant this prayer, pick a visible friendly Daughters of Khaine unit wholly within 12\" of them to be the target, then make a chanting roll of D6.",effect:"Add 10 to the target's control score until the start of your next turn. In addition, if the chanting roll was 6+, ignore the first damage point that would be allocated to the target in each phase until the start of your next turn."},
+  {name:"Dance of Doom",value:"4",timing:"Your Hero Phase",keywords:"PRAYER",declare:"Pick a friendly Daughters of Khaine PRIEST to chant this prayer, pick a visible friendly non-Unique Daughters of Khaine unit wholly within 12\" of them to be the target, then make a chanting roll of D6.",effect:"Add 1 to the Attacks characteristic of the target's melee weapons for the rest of the turn. In addition, if the chanting roll was 10+, the target can use 2 FIGHT abilities this turn. After the first is used, however, the target has STRIKE-LAST for the rest of the turn."}
+ ]}],
+ manifestationLores:[{name:"Manifestations of Khaine",manifestations:[
+  {name:"Summon Bloodwrack Viper",value:"6",timing:"Your Hero Phase",keywords:"SPELL, SUMMON",declare:"If there is not a friendly Bloodwrack Viper on the battlefield, pick a friendly Daughters of Khaine WIZARD to cast this spell, then make a casting roll of 2D6.",effect:"Set up a Bloodwrack Viper wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units."},
+  {name:"Summon Bladewind",value:"6",timing:"Your Hero Phase",keywords:"SPELL, SUMMON",declare:"If there is not a friendly Bladewind on the battlefield, pick a friendly Daughters of Khaine WIZARD to cast this spell, then make a casting roll of 2D6.",effect:"Set up a Bladewind wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units."},
+  {name:"Summon Heart of Fury",value:"6",timing:"Your Hero Phase",keywords:"SPELL, SUMMON",declare:"If there is not a friendly Heart of Fury on the battlefield, pick a friendly Daughters of Khaine WIZARD to cast this spell, then make a casting roll of 2D6.",effect:"Set up a Heart of Fury wholly within 18\" of the caster and visible to them."}
+ ]}]
+};
+const DOK_FORMATION_POINTS={"Cold-Hearted Murderers":0,"Coven of Blood":20,"Fervent Ritualists":10,"Frenzied Devotees":0};
+formations["Daughters of Khaine"]=window.DOK_RULES.formations.map(x=>({name:x.name,points:DOK_FORMATION_POINTS[x.name],ability:x.ability,timing:x.timing,usedBy:x.usedBy,declare:x.declare,effect:x.effect}));
+window.PIGGY_FACTION_TERRAIN_PROFILES=window.PIGGY_FACTION_TERRAIN_PROFILES||{};
+window.PIGGY_FACTION_TERRAIN_PROFILES["Daughters of Khaine"]=window.PIGGY_FACTION_TERRAIN_PROFILES["Daughters of Khaine"]||{};
+window.PIGGY_FACTION_TERRAIN_PROFILES["Daughters of Khaine"]["Shrine of Dark Tribute"]={
+ points:20,
+ stats:{"Move":"—","Health":"12","Save":"4+","Ward":"6+","Terrain":"1, 2"},
+ 
+ abilities:[
+  {name:"Call to Murder",timing:"Your Hero Phase",universal:"Universal terrain abilities: Cover; Impassable",effect:"Pick a blessing from the 'Blessings of Khaine' ability that is active. That blessing is no longer active. Then, pick a blessing that is not active. That blessing is now active. Designer's Note: When you use this ability, you are not using the 'Blessings of Khaine' ability."},
+  {name:"In Dark Communion",timing:"Your Hero Phase",universal:"Universal terrain abilities: Cover; Impassable",declaration:"Pick a friendly DAUGHTERS OF KHAINE WIZARD or PRIEST within 3\" of this terrain feature to be the target.",effect:"The target is in dark communion until this terrain feature uses this ability again or until this terrain feature is removed from the battlefield, whichever comes first. While the target is in dark communion, you can re-roll 1 casting roll or 1 chanting roll for the target each turn."}
+ ]
+};
+loreData["Daughters of Khaine"]={spell:["Lore of Shadows"],prayer:["Prayers of the Khainite Cult"],manifestation:["Manifestations of Khaine"]};
+window.DOK_BATTLE_PROFILE_OPTIONS=[
+ {type:"Battle Formation",name:"Cold-Hearted Murderers",points:0},
+ {type:"Battle Formation",name:"Coven of Blood",points:20},
+ {type:"Battle Formation",name:"Fervent Ritualists",points:10},
+ {type:"Battle Formation",name:"Frenzied Devotees",points:0},
+ {type:"Heroic Trait",name:"Hand of Khaine",points:0},
+ {type:"Heroic Trait",name:"Murderous Duelist",points:0},
+ {type:"Heroic Trait",name:"Shadow-blooded",points:0},
+ {type:"Artefact of Power",name:"Crimson Draught",points:0},
+ {type:"Artefact of Power",name:"Darkling Elixir",points:0},
+ {type:"Artefact of Power",name:"Witchbrew",points:0},
+ {type:"Spell Lore",name:"Lore of Shadows",points:0},
+ {type:"Prayer Lore",name:"Prayers of the Khainite Cult",points:0},
+ {type:"Manifestation Lore",name:"Manifestations of Khaine",points:0},
+ {type:"Faction Terrain",name:"Shrine of Dark Tribute",points:20}
+];
+
+</script>
 
 
 </body>
