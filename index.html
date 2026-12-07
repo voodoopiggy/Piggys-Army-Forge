@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- VERSION 71 · FACTION CATALOGUE ISOLATION -->
-<!-- Piggy's Army Forge · Version 23: Stormcast base sizes added -->
+<!-- VERSION 83 · PRESERVE LOCAL FACTION CATALOGUES -->
+<!-- Piggy's Army Forge · Version 83 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Piggy’s Army Forge — Version 69</title>
+<title>Piggy’s Army Forge — Version 83</title>
 <style>
 :root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#343842;--text:#eee9df;--muted:#aaa59b;--gold:#c9a45b;--gold2:#ecd49a;--red:#9e4545;--green:#779b79}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252832 0,#101114 55%);color:var(--text);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
@@ -13307,7 +13307,7 @@ async function loadPublishedCatalogue(){
    if(!Array.isArray(payload.units))throw new Error("Shared data for "+faction+" is invalid.");
    return [faction,payload.units];
   }));
-  fetched.forEach(([faction,units])=>{if(faction==="Lumineth Realm-lords")unitCatalog[faction]=units});Object.keys(unitCatalog).forEach(f=>{if(f!=="Lumineth Realm-lords")delete unitCatalog[f]});
+  fetched.forEach(([faction,units])=>{if(faction==="Lumineth Realm-lords")unitCatalog[faction]=units}); // Preserve all other locally supplied faction catalogues, including Daughters of Khaine.
   saveUnitCatalog();
   try{await putArmyRecord("sharedCatalogueVersion",manifest.version)}catch(e){}
   return {loaded:true,version:manifest.version,factions:fetched.length,publishedAt:manifest.publishedAt||null};
