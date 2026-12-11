@@ -456,6 +456,7 @@ h2{font-size:30px;font-weight:normal;margin:8px 0 6px}p.sub{color:var(--muted);m
     <button type="button" data-army-panel="traits">BATTLE TRAITS</button>
     <button type="button" data-army-panel="formation">BATTLE FORMATION</button>
     <button type="button" data-army-panel="lores">LORES</button>
+    <button type="button" data-army-panel="manifestations">MANIFESTATION WARSCROLLS</button>
     <button type="button" data-army-panel="tactics">BATTLE TACTICS</button>
     <button type="button" data-army-panel="commands">UNIVERSAL COMMANDS</button>
     <button type="button" data-army-panel="abilities">UNIVERSAL ABILITIES</button>
@@ -12591,7 +12592,7 @@ function renderAlliances(){
 function factionDataFor(faction=state.faction){
  const name=faction||"";
  let rules={};
- if(name==="Lumineth Realm-lords")rules=window.LUMINETH_DATA?.rules||{};
+ if(name==="Lumineth Realm-lords"){const luminethData=window.LUMINETH_DATA||(typeof LUMINETH_DATA!=="undefined"?LUMINETH_DATA:null);rules=luminethData?.rules||{};}
  else if(name==="Daughters of Khaine")rules=window.DOK_RULES||{};
  else if(name==="Idoneth Deepkin")rules=window.IDONETH_RULES||{};
  const loreNames=loreData[name]||{spell:[],prayer:[],manifestation:[]};
@@ -12617,7 +12618,7 @@ function factionDataFor(faction=state.faction){
 function getFactionFormations(faction=state.faction){
  const name=faction||"";
  let source=[];
- if(name==="Lumineth Realm-lords")source=window.LUMINETH_DATA?.rules?.formations||[];
+ if(name==="Lumineth Realm-lords"){const luminethData=window.LUMINETH_DATA||(typeof LUMINETH_DATA!=="undefined"?LUMINETH_DATA:null);source=luminethData?.rules?.formations||[];}
  else if(name==="Daughters of Khaine")source=window.DOK_RULES?.formations||[];
  else if(name==="Idoneth Deepkin")source=window.IDONETH_RULES?.formations||[];
  if(source.length)return source.map(x=>({
@@ -12761,6 +12762,24 @@ function neaveRegimentValidation(){
  return "";
 }
 
+function unitKeywordsForRoster(unit){
+ const raw=[...(Array.isArray(unit?.details?.keywords)?unit.details.keywords:[]),...(Array.isArray(unit?.keywords)?unit.keywords:[])];
+ return raw.map(x=>String(x).toUpperCase().replace(/\s*\([^)]*\)/g,"").trim());
+}
+function rosterUnitIsUnique(unit){
+ return !!unit?.unique || unitKeywordsForRoster(unit).includes("UNIQUE");
+}
+function rosterUnitIsWarMachine(unit){
+ const role=String(unit?.battlefieldRole||unit?.role||unit?.details?.battlefieldRole||unit?.details?.role||"").toLowerCase();
+ const kws=unitKeywordsForRoster(unit);
+ return /war[ -]?machine|artillery/.test(role) || kws.some(k=>k.includes("WAR MACHINE")||k==="ARTILLERY");
+}
+function rosterUnitCanBeReinforced(unit){
+ const hero=!!unit?.hero || unitKeywordsForRoster(unit).includes("HERO");
+ const size=Number(unit?.baseSize??unit?.size);
+ return !hero && !rosterUnitIsWarMachine(unit) && Number.isFinite(size) && size>0;
+}
+
 function regimentRole(unit){
  const raw=String(unit.battlefieldRole||unit.role||unit.details?.battlefieldRole||unit.details?.role||"").toLowerCase();
  const keywords=(unit.details?.keywords||[]).join(" ").toLowerCase();
@@ -12805,7 +12824,7 @@ function renderRegiments(){
    for(const [role,items] of grouped){
     const sum=items.reduce((a,u)=>a+u.points,0);
     content+=`<div class="regiment-role-head"><span>${escapeHtml(role)}</span><span>${sum} pts</span></div>`;
-    content+=items.map(u=>`<div class="regiment-member"><div><strong>${escapeHtml(u.name)}</strong><small>${u.size?"Unit size: "+u.size:""}${u.baseDimensions?" · Base: "+escapeHtml(u.baseDimensions):""}${u.reinforced?" · Reinforced":""}</small></div><div class="regiment-member-actions">${u.canReinforce?`<label class="reinforce-toggle"><input type="checkbox" data-reinforce-unit="${u.id}" ${u.reinforced?"checked":""}> Reinforce</label>`:""}<strong class="cost">${u.points} pts</strong><button class="remove" type="button" data-remove-regiment-unit="${u.id}" aria-label="Remove ${escapeHtml(u.name)}">×</button></div></div>`).join("");
+    content+=items.map(u=>`<div class="regiment-member"><div><strong>${escapeHtml(u.name)}</strong><small>${u.size?"Unit size: "+u.size:""}${u.baseDimensions?" · Base: "+escapeHtml(u.baseDimensions):""}${u.reinforced?" · Reinforced":""}</small></div><div class="regiment-member-actions">${rosterUnitCanBeReinforced(u)?`<label class="reinforce-toggle"><input type="checkbox" data-reinforce-unit="${u.id}" ${u.reinforced?"checked":""}> Reinforce</label>`:""}<strong class="cost">${u.points} pts</strong><button class="remove" type="button" data-remove-regiment-unit="${u.id}" aria-label="Remove ${escapeHtml(u.name)}">×</button></div></div>`).join("");
    }
    content+=`<div class="regiment-member"><button class="secondary" type="button" data-select-regiment="${r.id}">ADD UNIT TO THIS REGIMENT</button></div>`;
   }else{
@@ -12842,7 +12861,7 @@ function renderRegiments(){
  });
  host.querySelectorAll("[data-reinforce-unit]").forEach(input=>input.onchange=()=>{
   const unit=state.units.find(u=>String(u.id)===String(input.dataset.reinforceUnit));
-  if(!unit||!unit.canReinforce)return;
+  if(!unit||!rosterUnitCanBeReinforced(unit))return;
   unit.reinforced=input.checked;
   const multiplier=Number(unit.reinforcementMultiplier)||2;
   unit.points=unit.basePoints*(unit.reinforced?multiplier:1);
@@ -13098,12 +13117,13 @@ function renderAvailableUnits(){
   const detailBlock=d.stats||weapons||abilities||keywords?`<details class="catalog-detail"><summary>VIEW WARSCROLL DETAILS</summary>${stat}<div style="margin:8px 0">${catalogSaveControl}</div>${weapons?`<h4>Weapons</h4>${weapons}`:""}${abilities?`<h4>Abilities</h4>${abilities}`:""}${keywords}</details>`:"";
   const isHeroUnit=!!u.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(u));
   const duplicateHero=isHeroUnit&&state.units.some(x=>x.name===u.name&&(x.hero||luminethIsParagonCandidate(x)));
+  const duplicateUnique=rosterUnitIsUnique(u)&&state.units.some(x=>x.name===u.name);
   const eligible=!!pending&&(pickingLeader?isHeroUnit:(selectedLeader&&state.faction==="Lumineth Realm-lords"?luminethUnitAllowedForLeader(u,selectedLeader,active):(selectedLeader&&state.faction==="Daughters of Khaine"?dokUnitAllowedForLeader(u,selectedLeader,active):!!selectedLeader)));
   const actionText=pickingLeader?"SELECT AS LEADER":(isHeroUnit?(state.faction==="Daughters of Khaine"&&dokIsCovenMatriarch(u)?"ADD AS COVEN MATRIARCH":"ADD PARAGON HERO"):"ADD TO REGIMENT");
-  const buttonText=!pending?"SELECT REGIMENT FIRST":(duplicateHero?"HERO ALREADY IN ARMY":(!eligible?"NOT ELIGIBLE FOR THIS REGIMENT":actionText));
+  const buttonText=!pending?"SELECT REGIMENT FIRST":(duplicateHero?"HERO ALREADY IN ARMY":(duplicateUnique?"UNIQUE UNIT ALREADY IN ARMY":(!eligible?"NOT ELIGIBLE FOR THIS REGIMENT":actionText)));
   const restrictionHint=selectedLeader&&(state.faction==="Lumineth Realm-lords"||state.faction==="Daughters of Khaine")?`<small class="regiment-eligibility">${eligible?"Permitted by "+escapeHtml(selectedLeader.name)+"’s Battle Profile":"Not permitted by "+escapeHtml(selectedLeader.name)+"’s Battle Profile"}</small>`:"";
   const matchedPlayNote=u.matchedPlay2026_27?`<small class="regiment-eligibility">Legal for Matched Play using the General’s Handbook 2026–27 battlepack</small>`:"";
-  return `<div class="catalog-unit"><div><strong>${escapeHtml(u.name)}</strong><small>${u.points} points · Unit size: ${u.size??"Not set"}${u.baseDimensions?" · Base: "+escapeHtml(u.baseDimensions):""} · ${[u.hero?"Hero":"",u.isUnit?"Unit":"",u.wizard?"Wizard":"",u.priest?"Priest":""].filter(Boolean).join(", ")||"Unclassified"}</small>${restrictionHint}${matchedPlayNote}</div><button class="secondary" data-add-catalog="${escapeHtml(u.name)}" ${!eligible||duplicateHero?"disabled":""}>${buttonText}</button>${detailBlock}</div>`;
+  return `<div class="catalog-unit"><div><strong>${escapeHtml(u.name)}</strong><small>${u.points} points · Unit size: ${u.size??"Not set"}${u.baseDimensions?" · Base: "+escapeHtml(u.baseDimensions):""} · ${[u.hero?"Hero":"",u.isUnit?"Unit":"",u.wizard?"Wizard":"",u.priest?"Priest":""].filter(Boolean).join(", ")||"Unclassified"}</small>${restrictionHint}${matchedPlayNote}</div><button class="secondary" data-add-catalog="${escapeHtml(u.name)}" ${!eligible||duplicateHero||duplicateUnique?"disabled":""}>${buttonText}</button>${detailBlock}</div>`;
  };
  $("availableUnitList").innerHTML=units.length?roleOrder.filter(role=>groups.has(role)).map(role=>`<section class="available-role-group"><button class="available-role-heading" type="button" data-role-toggle="${escapeHtml(role)}" aria-expanded="true"><span>${escapeHtml(role)}</span><span>${groups.get(role).length} <b>⌃</b></span></button><div class="available-role-content" data-role-content="${escapeHtml(role)}">${groups.get(role).map(renderUnit).join("")}</div></section>`).join(""):'<div class="empty">No matching available units in this faction catalogue.</div>';
  document.querySelectorAll("[data-role-toggle]").forEach(b=>b.onclick=()=>{
@@ -13138,7 +13158,11 @@ function renderAvailableUnits(){
   if(isLeaderPick&&state.faction==="Daughters of Khaine"&&unit.name==="The Shadow Queen"){
    alert("The Shadow Queen can only be included in Morathi-Khaine’s regiment.");return;
   }
-  const entry={id:Date.now()+Math.floor(Math.random()*10000),name:unit.name,points:Number(unit.points)||0,basePoints:Number(unit.points)||0,size:unit.size,baseSize:unit.baseSize??unit.size,baseDimensions:unit.baseDimensions??null,canReinforce:!!unit.canReinforce,canJoinAsParagon:!!unit.canJoinAsParagon,canJoinNamedRegiment:unit.canJoinNamedRegiment||null,matchedPlay2026_27:!!unit.matchedPlay2026_27,reinforcementMultiplier:Number(unit.reinforcementMultiplier)||2,reinforced:false,hero:!!unit.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(unit)),isUnit:unit.isUnit,wizard:unit.wizard,priest:unit.priest,regimentOptions:unit.regimentOptions||(state.faction==="Daughters of Khaine"?DOK_REGIMENT_RULES[unit.name]?.options:null),details:unit.details?JSON.parse(JSON.stringify(unit.details)):null,statuses:[],status:"",controlScore:"",regimentId:active.id};
+  if(rosterUnitIsUnique(unit)&&state.units.some(x=>x.name===unit.name)){
+   alert(unit.name+" is a UNIQUE unit and can only be included once in your army.");return;
+  }
+  const canReinforce=rosterUnitCanBeReinforced(unit);
+  const entry={id:Date.now()+Math.floor(Math.random()*10000),name:unit.name,points:Number(unit.points)||0,basePoints:Number(unit.points)||0,size:unit.size,baseSize:unit.baseSize??unit.size,baseDimensions:unit.baseDimensions??null,canReinforce:canReinforce,unique:rosterUnitIsUnique(unit),canJoinAsParagon:!!unit.canJoinAsParagon,canJoinNamedRegiment:unit.canJoinNamedRegiment||null,matchedPlay2026_27:!!unit.matchedPlay2026_27,reinforcementMultiplier:Number(unit.reinforcementMultiplier)||2,reinforced:false,hero:!!unit.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(unit)),isUnit:unit.isUnit,wizard:unit.wizard,priest:unit.priest,regimentOptions:unit.regimentOptions||(state.faction==="Daughters of Khaine"?DOK_REGIMENT_RULES[unit.name]?.options:null),details:unit.details?JSON.parse(JSON.stringify(unit.details)):null,statuses:[],status:"",controlScore:"",regimentId:active.id};
   state.units.push(entry);
   if(isLeaderPick){active.leaderId=entry.id;entry.isRegimentLeader=true;state.regimentHeroPickerFor=null;}
   state.pendingAddToRegimentId=null;
@@ -13927,25 +13951,25 @@ function weaponKeywordValue(chars){
  return entry?entry[1]:"";
 }
 function openWeaponDice(unitId,weaponIndex){
- const unit=state.units.find(u=>String(u.id)===String(unitId));if(!unit)return;const weapon=(unit.details?.weapons||[])[Number(weaponIndex)];if(!weapon)return;
+ const unit=state.units.find(u=>String(u.id)===String(unitId))||window.PIGGY_MANIFESTATION_ROLL_UNITS?.get(String(unitId));if(!unit)return;const weapon=(unit.details?.weapons||[])[Number(weaponIndex)];if(!weapon)return;
  const chars=weapon.characteristics||{},attacks=weaponCharacteristic(chars,"Attacks","Attack","A"),hit=weaponTargetCharacteristic(chars,"hit"),wound=weaponTargetCharacteristic(chars,"wound"),damage=weaponCharacteristic(chars,"Damage","Dmg"),attackInfo=parseAttackCount(attacks);
+ const availableModels=Math.max(1,Number(unit.size)||Number(unit.baseSize)||1);
  if(!hit||!wound){alert("This weapon profile is missing a readable Hit or Wound target, so the dice roller cannot resolve it.");return;}
  const keywords=weaponKeywordText(weapon),critAuto=/crit\s*\(\s*auto[- ]?wound\s*\)/i.test(keywords),critMortal=/crit\s*\(\s*mortal\s*\)/i.test(keywords),critTwoHits=/crit\s*\(\s*2\s*hits?\s*\)/i.test(keywords);
  const mods=weaponRollModifiers(unit);
- activeWeaponRoll={unit,weapon,attacks,attackInfo,hit,wound,damage,mods,critAuto,critMortal,critTwoHits,hitRolls:null,successes:0,criticalAutoCount:0,criticalMortalCount:0,criticalTwoHitsCount:0,woundSuccesses:0,woundsRolled:false};
+ activeWeaponRoll={unit,weapon,attacks,attackInfo,models:availableModels,hit,wound,damage,mods,critAuto,critMortal,critTwoHits,hitRolls:null,successes:0,criticalAutoCount:0,criticalMortalCount:0,criticalTwoHitsCount:0,woundSuccesses:0,woundsRolled:false};
  $("weaponDiceTitle").textContent=weapon.name||"Weapon dice roller";$("weaponDiceMeta").textContent=unit.name+" · "+(weapon.type||"Weapon");
- $("weaponDiceProfile").innerHTML=`<strong>${escapeHtml(weapon.name||"Weapon")}</strong><p>${Object.entries(chars).map(([k,v])=>`${escapeHtml(k)}: ${escapeHtml(v)}`).join(" · ")}</p>`;
+ $("weaponDiceProfile").innerHTML=`<strong>${escapeHtml(weapon.name||"Weapon")}</strong><p>${Object.entries(chars).map(([k,v])=>`${escapeHtml(k)}: ${escapeHtml(v)}`).join(" · ")}</p><label class="weapon-model-count" style="display:flex;align-items:center;gap:8px;margin-top:10px">Models currently alive <input id="weaponModelCount" type="number" min="0" max="100" step="1" value="${availableModels}" style="width:76px;padding:6px;background:#111820;color:#fff;border:1px solid #59616d;border-radius:4px"><span>× ${escapeHtml(attackInfo.label)} attacks per model</span></label>`;
  const labels=[];if(mods.hit)labels.push(`${mods.hit>0?"+":""}${mods.hit} to hit`);if(mods.wound)labels.push(`${mods.wound>0?"+":""}${mods.wound} to wound`);
  if(critAuto)labels.push("Crit (Auto-wound): unmodified 6s bypass wound rolls");
  if(critMortal)labels.push("Crit (Mortal): unmodified 6s inflict mortal damage; variable Damage is rolled per critical hit");
  if(critTwoHits)labels.push("Crit (2 Hits): each unmodified 6 generates 2 wound dice");
  $("weaponDiceModifiers").innerHTML=`<strong>Applied modifiers:</strong> ${labels.length?labels.map(escapeHtml).join(" · "):"None"}<br>Hit and wound modifiers change the result for the target number. Critical abilities trigger only on an unmodified hit roll of 6.`;
- $("weaponHitInstruction").textContent=`Roll ${attackInfo.label} attack${attackInfo.count===1?"":"s"} · need ${hit}+ to hit.`;
+ $("weaponHitInstruction").textContent=`${availableModels} model(s) × ${attackInfo.label} attack(s) each · need ${hit}+ to hit.`;
  $("weaponWoundInstruction").textContent=`Successful non-critical hits generate wound dice · need ${wound}+ to wound.`;
  $("weaponHitResults").innerHTML="";$("weaponWoundResults").innerHTML="";$("weaponResolutionResults").innerHTML="";$("weaponResolutionStage").hidden=true;
  $("rollHitDice").disabled=false;$("rollWoundDice").disabled=true;
  $("weaponDiceOverlay").classList.add("open");$("weaponDiceOverlay").setAttribute("aria-hidden","false");
- if(attackInfo.count===null){const rolled=Array.from({length:attackInfo.dice},randomDie);attackInfo.count=Math.max(0,rolled.reduce((a,b)=>a+b,0)+attackInfo.mod);$("weaponHitInstruction").textContent+=` Attack count: ${rolled.join(" + ")}${attackInfo.mod?` ${attackInfo.mod>0?"+":"−"} ${Math.abs(attackInfo.mod)}`:""} = ${attackInfo.count}.`;}
 }
 function renderRollingDice(count){
  return Array.from({length:count},(_,i)=>`<span class="weapon-die rolling" style="--die-delay:${i*65}ms" aria-label="Die rolling"></span>`).join("");
@@ -14000,7 +14024,12 @@ function finishWeaponResolution(r){
 }
 function rollWeaponHits(){
  const r=activeWeaponRoll;if(!r||r.hitRolls)return;
- const rolls=Array.from({length:r.attackInfo.count},randomDie);
+ const models=Math.max(0,Math.min(100,Math.floor(Number($("weaponModelCount")?.value??r.models)||0)));
+ r.models=models;
+ let totalAttacks;
+ if(r.attackInfo.count===null){const perModel=Array.from({length:r.attackInfo.dice*models},randomDie);totalAttacks=Math.max(0,perModel.reduce((a,b)=>a+b,0)+r.attackInfo.mod*models);$("weaponHitInstruction").textContent=`${models} models × ${r.attacks} attacks expression · ${perModel.length} attack dice rolled = ${totalAttacks} attacks; need ${r.hit}+ to hit.`;}
+ else totalAttacks=r.attackInfo.count*models;
+ const rolls=Array.from({length:totalAttacks},randomDie);
  r.hitRolls=rolls;
  r.criticalAutoCount=r.critAuto?rolls.filter(n=>n===6).length:0;
  r.criticalMortalCount=!r.critAuto&&r.critMortal?rolls.filter(n=>n===6).length:0;
@@ -14369,6 +14398,8 @@ $("exportConfirmed").onclick=exportConfirmedArmy; $("exportConfirmedPdf").onclic
 document.addEventListener("click",e=>{const b=e.target.closest("[data-roll-unit][data-roll-weapon]");if(b)openWeaponDice(b.dataset.rollUnit,b.dataset.rollWeapon);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-save-unit]");if(b){const unit=state.units.find(u=>String(u.id)===String(b.dataset.saveUnit));if(unit)openSaveDice(unit);}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-save-catalog]");if(b){const unit=factionUnits().find(u=>String(u.name)===String(b.dataset.saveCatalog));if(unit)openSaveDice(unit);}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-manifestation-save]");if(b){const unit=window.PIGGY_MANIFESTATION_ROLL_UNITS?.get(String(b.dataset.manifestationSave));if(unit)openSaveDice(unit);}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-manifestation-ward]");if(b){const unit=window.PIGGY_MANIFESTATION_ROLL_UNITS?.get(String(b.dataset.manifestationWard));if(unit)openSaveDice(unit);}});
 $("saveRendInput").addEventListener("input",updateSaveTargetInstruction);$("saveDiceCount").addEventListener("change",()=>{$("saveDiceCount").value=Math.max(1,Math.min(100,Math.floor(Number($("saveDiceCount").value)||1)));});$("rollSaveDice").onclick=rollSaveDice;$("rollWardDice").onclick=rollWardDice;$("resetWardDice").onclick=()=>{$("wardDiceResults").innerHTML="";$("rollWardDice").disabled=false;};$("resetSaveDice").onclick=()=>{if(activeSaveRoll){$("saveDiceResults").innerHTML="";$("rollSaveDice").disabled=false;}};$("closeSaveDice").onclick=closeSaveDice;$("saveDiceOverlay").addEventListener("click",e=>{if(e.target===$("saveDiceOverlay"))closeSaveDice();});
 $("rollHitDice").onclick=rollWeaponHits;$("rollWoundDice").onclick=rollWeaponWounds;
 $("resetWeaponDice").onclick=()=>{if(activeWeaponRoll)openWeaponDice(activeWeaponRoll.unit.id,(activeWeaponRoll.unit.details?.weapons||[]).indexOf(activeWeaponRoll.weapon));};
@@ -15046,7 +15077,39 @@ window.WARFORGE_FACTION_DATA={
   return groups.map(g=>`<details class="universal-command-group"><summary><span>${esc(g.phase)}</span><small>${g.abilities.length} ${g.abilities.length===1?"ability":"abilities"}</small></summary><div class="universal-command-list">${g.abilities.map(a=>`<details class="universal-command-card"><summary><span>${esc(a.name)}</span></summary><div class="universal-command-body">${a.body}</div></details>`).join("")}</div></details>`).join("");
  }
 
- const panels={traits:["Battle Traits",showTraits],formation:["Battle Formation",showFormation],heroic:["Heroic Traits",showHeroic],artefacts:["Artefacts of Power",showArtefacts],lores:["Lores",showLores],tactics:["Battle Tactics",showTactics],commands:["Universal Commands",showCommands],abilities:["Universal Abilities",showAbilities]};
+ function showManifestationWarscrolls(){
+  const rules=rulesForFaction(), selectedLore=String(state.manifestationLore||"");
+  if(!selectedLore)return empty("No manifestation lore has been selected for this army.");
+  const lore=(rules.manifestationLores||[]).find(x=>String(x.name||x.ManifestationLoreName||"")===selectedLore);
+  if(!lore)return item(selectedLore,"Selected manifestation lore",empty("The selected lore is recorded, but its manifestation warscroll profiles are not currently stored in this faction's catalogue."));
+  const summonEntries=lore.manifestations||lore.Manifestations||lore.spells||lore.Spells||[];
+  const allProfiles=rules.manifestations||rules.Manifestations||[];
+  const normaliseManifestationName=value=>String(value||"").replace(/^Summon\s+/i,"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const wanted=new Set(summonEntries.map(x=>normaliseManifestationName(x.name||x.SummonSpellName||x.ManifestationName)).filter(Boolean));
+  const profiles=allProfiles.filter(m=>wanted.has(normaliseManifestationName(m.name||m.ManifestationName)));
+  const included=new Set(profiles);let changed=true;
+  while(changed){changed=false;const textToScan=Array.from(included).map(m=>JSON.stringify(m.abilities||m.Abilities||[])).join(" ").toLowerCase();allProfiles.forEach(m=>{if(included.has(m))return;const n=String(m.name||m.ManifestationName||"").trim();if(n&&textToScan.includes(n.toLowerCase())){included.add(m);changed=true;}});}
+  const displayProfiles=allProfiles.filter(m=>included.has(m));
+  if(!displayProfiles.length)return item(selectedLore,"Selected manifestation lore",empty(summonEntries.length?"Summon entries were found, but this faction's catalogue does not contain matching manifestation warscroll profiles yet.":"No manifestation entries are stored for this selected lore."));
+  const read=(obj,...keys)=>{for(const k of keys)if(obj&&obj[k]!==undefined&&obj[k]!==null&&obj[k]!=="")return obj[k];return "—";};
+  window.PIGGY_MANIFESTATION_ROLL_UNITS=new Map();
+  const cards=displayProfiles.map((m,mi)=>{
+   const name=read(m,"name","ManifestationName"),stats=m.stats||m.Stats||{},rawWeapons=m.weapons||m.Weapons||[],abilities=m.abilities||m.Abilities||[];
+   const unitId=`manifestation-${mi}-${normaliseManifestationName(name)}`;
+   const weapons=rawWeapons.map((w,wi)=>{const source=w.characteristics||w.Characteristics||w;const chars={};for(const [k,v] of Object.entries(source)){const key=({WeaponName:"Name",WeaponType:"Type",WeaponAbilities:"Weapon Keywords"})[k]||k;if(["name","type","WeaponName","WeaponType"].includes(k))continue;chars[key]=v;}
+    const wn=read(w,"name","WeaponName","weaponName"),type=read(w,"type","WeaponType","weaponType");return {name:wn,type,characteristics:chars};});
+   const normalized={id:unitId,name,details:{stats,weapons,abilities,keywords:m.keywords||m.Keywords||[]},keywords:m.keywords||m.Keywords||[]};
+   window.PIGGY_MANIFESTATION_ROLL_UNITS.set(unitId,normalized);
+   const statHtml=Object.entries(stats).map(([k,v])=>`<span><b>${esc(k)}:</b> ${esc(v)}</span>`).join(" · ");
+   const weaponHtml=weapons.map((w,wi)=>{const chars=w.characteristics||{};const fields=Object.entries(chars).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(" · ");return `<div class="profile weapon-profile"><div class="weapon-profile-head"><b>${esc(w.name)}</b> <small>(${esc(w.type)})</small><button type="button" class="weapon-roll-trigger" data-roll-unit="${esc(unitId)}" data-roll-weapon="${wi}">ROLL ATTACKS &amp; WOUNDS</button></div><p>${fields||"No weapon characteristics recorded."}</p></div>`;}).join("");
+   const saveValue=warscrollSaveValue(normalized),wardValue=warscrollWardValue(normalized);
+   const defenceButtons=`<div class="manifestation-defence-rolls">${saveValue?`<button type="button" class="weapon-roll-trigger" data-manifestation-save="${esc(unitId)}">ROLL SAVES (${saveValue}+)</button>`:`<small class="notice">Save roller unavailable: no Save characteristic recorded.</small>`}${wardValue?`<button type="button" class="weapon-roll-trigger" data-manifestation-ward="${esc(unitId)}">ROLL WARDS (${wardValue}+)</button>`:""}</div>`;
+   const abilityHtml=abilities.map(a=>`<div class="profile"><b>${esc(read(a,"name","AbilityName"))}</b> <small>(${esc(read(a,"timing","Timing"))})</small><p>${esc(read(a,"effect","Effect","EffectAndRules"))}</p></div>`).join("");
+   return `<article class="profile manifestation-warscroll"><h3>${esc(name)}</h3>${statHtml?`<p class="statline">${statHtml}</p>`:""}${defenceButtons}${weaponHtml?`<h4>Weapons</h4>${weaponHtml}`:""}${abilityHtml?`<h4>Abilities</h4>${abilityHtml}`:""}</article>`;
+  }).join("");
+  return `<div class="army-reference-section"><div class="army-reference-meta">${esc(selectedLore)} · ${displayProfiles.length} manifestation warscroll${displayProfiles.length===1?"":"s"}</div>${cards}</div>`;
+ }
+ const panels={traits:["Battle Traits",showTraits],formation:["Battle Formation",showFormation],heroic:["Heroic Traits",showHeroic],artefacts:["Artefacts of Power",showArtefacts],lores:["Lores",showLores],manifestations:["Manifestation Warscrolls",showManifestationWarscrolls],tactics:["Battle Tactics",showTactics],commands:["Universal Commands",showCommands],abilities:["Universal Abilities",showAbilities]};
  function open(key){const p=panels[key];if(!p)return;title.textContent=p[0];content.innerHTML=p[1]();overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
  function close(){overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
  document.querySelectorAll("[data-army-panel]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.armyPanel)));
@@ -15096,6 +15159,13 @@ window.DOK_RULES={
   {name:"Summon Heart of Fury",value:"6",timing:"Your Hero Phase",keywords:"SPELL, SUMMON",declare:"If there is not a friendly Heart of Fury on the battlefield, pick a friendly Daughters of Khaine WIZARD to cast this spell, then make a casting roll of 2D6.",effect:"Set up a Heart of Fury wholly within 18\" of the caster and visible to them."}
  ]}]
 };
+// Manifestation warscroll profiles for the Daughters of Khaine.
+// Transcribed from the October 2025 official faction pack.
+window.DOK_RULES.manifestations = [
+ {name:"Bladewind",stats:{Move:'12"',Health:"7",Save:"6+",Banishment:"7+",Ward:"6+"},weapons:[{name:"Bladed Vortex",type:"Melee",characteristics:{Attacks:"9",Hit:"3+",Wound:"3+",Rend:"1",Damage:"1",Abilities:"Crit (2 Hits)"}}],abilities:[{name:"Unnatural Edge",timing:"Any Combat Phase",declaration:"If this MANIFESTATION charged this turn, pick an enemy unit in combat with it to be the target.",effect:"Roll a dice. On a 3+, ignore positive modifiers to save rolls for the target for the rest of the turn."}],keywords:["MANIFESTATION","ENDLESS SPELL","FLY","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]},
+ {name:"Bloodwrack Viper",stats:{Move:'9"',Health:"10",Save:"4+",Banishment:"7+",Ward:"6+"},weapons:[{name:"Fanged Strikes",type:"Melee",characteristics:{Attacks:"3",Hit:"4+",Wound:"2+",Rend:"1",Damage:"3",Abilities:"Anti-HERO (+1 Rend), Crit (Mortal)"}}],abilities:[{name:"Crushing Coils",timing:"Once Per Turn (Army), Any Combat Phase",declaration:"Pick an enemy INFANTRY HERO in combat with this MANIFESTATION to be the target.",effect:"Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn."}],keywords:["MONSTER","MANIFESTATION","ENDLESS SPELL","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]},
+ {name:"Heart of Fury",stats:{Move:"—",Health:"7",Save:"4+",Banishment:"7+",Ward:"6+"},weapons:[],abilities:[{name:"Locus of the Murder God",timing:"Passive",effect:"Subtract 1 from wound rolls for combat attacks that target friendly DAUGHTERS OF KHAINE INFANTRY units while they are wholly within 12\" of this MANIFESTATION."}],keywords:["MANIFESTATION","INVOCATION","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]}
+];
 const DOK_FORMATION_POINTS={"Cold-Hearted Murderers":0,"Coven of Blood":20,"Fervent Ritualists":10,"Frenzied Devotees":0};
 formations["Daughters of Khaine"]=window.DOK_RULES.formations.map(x=>({name:x.name,points:DOK_FORMATION_POINTS[x.name],ability:x.ability,timing:x.timing,usedBy:x.usedBy,declare:x.declare,effect:x.effect}));
 window.PIGGY_FACTION_TERRAIN_PROFILES=window.PIGGY_FACTION_TERRAIN_PROFILES||{};
