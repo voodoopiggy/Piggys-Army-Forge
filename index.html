@@ -3429,7 +3429,7 @@ const defaultUnitCatalog={
     },
     {
       "name": "Blood Hags",
-      "points": 150,
+      "points": 140,
       "size": 10,
       "hero": false,
       "isUnit": true,
@@ -3474,7 +3474,7 @@ const defaultUnitCatalog={
     },
     {
       "name": "Khinerai Heartrenders",
-      "points": 100,
+      "points": 110,
       "size": 5,
       "hero": false,
       "isUnit": true,
@@ -3483,7 +3483,7 @@ const defaultUnitCatalog={
     },
     {
       "name": "Khinerai Lifetakers",
-      "points": 110,
+      "points": 120,
       "size": 5,
       "hero": false,
       "isUnit": true,
@@ -3492,7 +3492,7 @@ const defaultUnitCatalog={
     },
     {
       "name": "Sisters of Slaughter",
-      "points": 110,
+      "points": 100,
       "size": 10,
       "hero": false,
       "isUnit": true,
@@ -3501,7 +3501,7 @@ const defaultUnitCatalog={
     },
     {
       "name": "Witch Aelves",
-      "points": 120,
+      "points": 110,
       "size": 10,
       "hero": false,
       "isUnit": true,
@@ -12558,7 +12558,7 @@ const dokIronscale=(unitCatalog["Daughters of Khaine"]||[]).find(u=>u.name==="Me
 if(dokIronscale){
  let scourge=(unitCatalog["Daughters of Khaine"]||[]).find(u=>u.name==="Scourge of Aqshy Melusai Ironscale");
  if(!scourge){scourge=JSON.parse(JSON.stringify(dokIronscale));scourge.name="Scourge of Aqshy Melusai Ironscale";(unitCatalog["Daughters of Khaine"]||[]).push(scourge);}
- scourge.points=150;scourge.size=1;scourge.matchedPlay2026_27=true;scourge.regimentOptions="Any non-AELF";
+ scourge.points=170;scourge.size=1;scourge.matchedPlay2026_27=true;scourge.regimentOptions="Any non-AELF";
  // Separate object copy: editing one variant must never mutate the other.
  scourge.details=JSON.parse(JSON.stringify(dokIronscale.details||DOK_WARSCROLL_DETAILS["Melusai Ironscale"]));
 }
@@ -15391,7 +15391,7 @@ window.DOK_RULES.manifestations = [
  {name:"Bloodwrack Viper",stats:{Move:'9"',Health:"10",Save:"4+",Banishment:"7+",Ward:"6+"},weapons:[{name:"Fanged Strikes",type:"Melee",characteristics:{Attacks:"3",Hit:"4+",Wound:"2+",Rend:"1",Damage:"3",Abilities:"Anti-HERO (+1 Rend), Crit (Mortal)"}}],abilities:[{name:"Crushing Coils",timing:"Once Per Turn (Army), Any Combat Phase",declaration:"Pick an enemy INFANTRY HERO in combat with this MANIFESTATION to be the target.",effect:"Roll a dice. On a 3+, the target has STRIKE-LAST for the rest of the turn."}],keywords:["MONSTER","MANIFESTATION","ENDLESS SPELL","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]},
  {name:"Heart of Fury",stats:{Move:"—",Health:"7",Save:"4+",Banishment:"7+",Ward:"6+"},weapons:[],abilities:[{name:"Locus of the Murder God",timing:"Passive",effect:"Subtract 1 from wound rolls for combat attacks that target friendly DAUGHTERS OF KHAINE INFANTRY units while they are wholly within 12\" of this MANIFESTATION."}],keywords:["MANIFESTATION","INVOCATION","WARD (6+)","ORDER","DAUGHTERS OF KHAINE"]}
 ];
-const DOK_FORMATION_POINTS={"Cold-Hearted Murderers":0,"Coven of Blood":20,"Fervent Ritualists":10,"Frenzied Devotees":0};
+const DOK_FORMATION_POINTS={"Cold-Hearted Murderers":0,"Coven of Blood":30,"Fervent Ritualists":0,"Frenzied Devotees":0};
 formations["Daughters of Khaine"]=window.DOK_RULES.formations.map(x=>({name:x.name,points:DOK_FORMATION_POINTS[x.name],ability:x.ability,timing:x.timing,usedBy:x.usedBy,declare:x.declare,effect:x.effect}));
 window.PIGGY_FACTION_TERRAIN_PROFILES=window.PIGGY_FACTION_TERRAIN_PROFILES||{};
 window.PIGGY_FACTION_TERRAIN_PROFILES["Daughters of Khaine"]=window.PIGGY_FACTION_TERRAIN_PROFILES["Daughters of Khaine"]||{};
@@ -15407,15 +15407,17 @@ window.PIGGY_FACTION_TERRAIN_PROFILES["Daughters of Khaine"]["Shrine of Dark Tri
 loreData["Daughters of Khaine"]={spell:["Lore of Shadows"],prayer:["Prayers of the Khainite Cult"],manifestation:["Manifestations of Khaine"]};
 window.DOK_BATTLE_PROFILE_OPTIONS=[
  {type:"Battle Formation",name:"Cold-Hearted Murderers",points:0},
- {type:"Battle Formation",name:"Coven of Blood",points:20},
- {type:"Battle Formation",name:"Fervent Ritualists",points:10},
+ {type:"Battle Formation",name:"Coven of Blood",points:30},
+ {type:"Battle Formation",name:"Fervent Ritualists",points:0},
  {type:"Battle Formation",name:"Frenzied Devotees",points:0},
  {type:"Heroic Trait",name:"Hand of Khaine",points:0},
+ {type:"Heroic Trait",name:"Loyal Unto Death",points:10},
+ {type:"Heroic Trait",name:"Honoured Among Sects",points:10},
  {type:"Heroic Trait",name:"Murderous Duelist",points:0},
  {type:"Heroic Trait",name:"Shadow-blooded",points:0},
  {type:"Artefact of Power",name:"Crimson Draught",points:0},
  {type:"Artefact of Power",name:"Darkling Elixir",points:0},
- {type:"Artefact of Power",name:"Witchbrew",points:0},
+ {type:"Artefact of Power",name:"Witchbrew",points:20},
  {type:"Spell Lore",name:"Lore of Shadows",points:0},
  {type:"Prayer Lore",name:"Prayers of the Khainite Cult",points:0},
  {type:"Manifestation Lore",name:"Manifestations of Khaine",points:0},
