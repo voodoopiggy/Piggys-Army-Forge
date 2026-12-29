@@ -12993,6 +12993,7 @@ function luminethRegimentHeroCount(regiment){
 }
 function luminethUnitAllowedForLeader(unit, leader, regiment){
  if(!unit||!leader||!regiment)return false;
+ if(unit.isLegend)return true;
  const options=luminethHeroOptionText(leader);
  const name=luminethCanonicalName(unit.name);
  const leaderName=luminethCanonicalName(leader.name);
@@ -13084,6 +13085,7 @@ function dokLeaderOptions(hero){return DOK_REGIMENT_RULES[hero?.name]?.options||
 function dokIsCovenMatriarch(unit){return DOK_COVEN_MATRIARCHS.has(unit?.name)||/Coven Matriarch/i.test(String(unit?.regimentOptions||""));}
 function dokUnitAllowedForLeader(unit,leader,regiment){
  if(!unit||!leader||!regiment)return false;
+ if(unit.isLegend)return true;
  const ln=leader.name, un=unit.name, opts=dokLeaderOptions(leader), kws=dokKeywords(unit);
  if(unit.hero||kws.includes("HERO")){
   if(un==="The Shadow Queen")return ln==="Morathi-Khaine"&&!state.units.some(x=>x.name===un);
