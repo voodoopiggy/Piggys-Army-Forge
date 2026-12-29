@@ -404,7 +404,7 @@ h2{font-size:30px;font-weight:normal;margin:8px 0 6px}p.sub{color:var(--muted);m
     <section class="section">
      <div class="sectionhead"><h3>Available units</h3><span class="tag">Selected faction catalogue</span></div>
      <div class="field"><label for="catalogSearch">Search available units</label><input id="catalogSearch" placeholder="Search this faction's units"></div>
-     <div id="catalogueInfo" class="catalogue-info"></div>
+     <div id="catalogueInfo" class="catalogue-info"></div><div class="field"><label><input id="includeLegendsToggle" type="checkbox"> Include Legends units</label><small class="muted">Legends entries are shown separately and hidden by default.</small></div>
      <div class="unit-list" id="availableUnitList"><div class="empty">No units have been added for this faction yet. Use Roster updater in the top menu to add units to this faction.</div></div>
     </section>
     <section class="section regiment-section">
@@ -1470,7 +1470,7 @@ const factionTerrain={
  "Sons of Behemat":[]
 };
 
-let state={alliance:null,faction:null,formation:null,spellLore:null,prayerLore:null,manifestationLore:null,factionTerrain:null,points:2000,pointsChosen:false,units:[],regiments:[],activeRegimentId:null,pendingAddToRegimentId:null,regimentHeroPickerFor:null,luminethRuneRounds:[],heroicTraitName:null,heroicTraitHeroId:null,artefactName:null,artefactHeroId:null,dokAnointed:{currentHeroId:null,history:[],abilities:[]},selectedBattleTactics:[]};
+let state={alliance:null,faction:null,formation:null,spellLore:null,prayerLore:null,manifestationLore:null,factionTerrain:null,points:2000,pointsChosen:false,includeLegends:false,units:[],regiments:[],activeRegimentId:null,pendingAddToRegimentId:null,regimentHeroPickerFor:null,luminethRuneRounds:[],heroicTraitName:null,heroicTraitHeroId:null,artefactName:null,artefactHeroId:null,dokAnointed:{currentHeroId:null,history:[],abilities:[]},selectedBattleTactics:[]};
 /*
  * VERSION 22 POINTS AUDIT — 10 November 2026
  * Stormcast Eternals: all 63 catalogue entries checked against the current
@@ -13121,11 +13121,12 @@ function isFactionTerrainUnit(unit){
 function renderAvailableUnits(){
  const term=$("catalogSearch").value.trim().toLowerCase();
  const all=factionUnits().filter(u=>!isFactionTerrainUnit(u));
+ const visible=all.filter(u=>state.includeLegends||!u.isLegend);
  const pending=state.regiments.find(r=>String(r.id)===String(state.pendingAddToRegimentId));
  const pickingLeader=!!pending&&!pending.leaderId&&String(state.regimentHeroPickerFor)===String(pending.id);
  const active=pending;
  const selectedLeader=active?.leaderId?state.units.find(x=>String(x.id)===String(active.leaderId)):null;
- const units=all.filter(u=>{
+ const units=visible.filter(u=>{
   if(!u.name.toLowerCase().includes(term))return false;
   if(pickingLeader)return !!u.hero || (state.faction==="Lumineth Realm-lords"&&luminethIsParagonCandidate(u));
   if(selectedLeader&&state.faction==="Lumineth Realm-lords"&&luminethHeroOptionText(selectedLeader).trim())return luminethUnitAllowedForLeader(u,selectedLeader,active);
@@ -13145,9 +13146,9 @@ function renderAvailableUnits(){
     : " Create a regiment below before adding units.";
  if(selectedLeader&&state.faction==="Lumineth Realm-lords"&&luminethHeroOptionText(selectedLeader).trim()) $("catalogueInfo").textContent += " Showing only units permitted by "+selectedLeader.name+"'s Battle Profile.";
  if(selectedLeader&&state.faction==="Daughters of Khaine") $("catalogueInfo").textContent += " Showing only units permitted by "+selectedLeader.name+"'s November 2026 Battle Profile.";
- const roleOrder=["Hero","Infantry","Cavalry","Monster","War Machine","Faction Terrain","Other"];
+ const roleOrder=["Legends","Hero","Infantry","Cavalry","Monster","War Machine","Faction Terrain","Other"];
  const groups=new Map();
- units.forEach(u=>{const role=regimentRole(u);if(!groups.has(role))groups.set(role,[]);groups.get(role).push(u)});
+ units.forEach(u=>{const role=u.isLegend?"Legends":regimentRole(u);if(!groups.has(role))groups.set(role,[]);groups.get(role).push(u)});
  const renderUnit=u=>{
   const d=u.details||{};
   const stat=d.stats?`<div class="statline">${Object.entries(d.stats).map(([k,v])=>`<span><b>${escapeHtml(k)}:</b> ${escapeHtml(v)}</span>`).join("")}</div>`:"";
@@ -14462,6 +14463,7 @@ $("adminLoginForm").addEventListener("submit",async event=>{
  finally{button.disabled=false;button.textContent="UNLOCK";}
 });
 $("enterBuilder").onclick=startBuilder;
+$("includeLegendsToggle").addEventListener("change",e=>{state.includeLegends=e.target.checked;renderAvailableUnits()});
 $("backFromUpdater").onclick=()=>{$("rosterUpdaterScreen").classList.add("hidden");$("setup").classList.remove("hidden");adminSessionToken="";$("databaseEditor").classList.add("hidden")};
 $("updaterFaction").addEventListener("change",()=>{updateStoredPdfStatus();resolveBsdataCatalogue($("updaterFaction").value)});
 $("fetchBsdata").onclick=fetchBsdataCatalogue;
