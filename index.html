@@ -13391,6 +13391,10 @@ function findMainFactionCatalogue(files,faction){
   .filter(f=>!/(?:\s-\sLibrary|\[LEGENDS\])/i.test(f.path));
  return candidates.find(f=>bsdataMainFactionKey(f.path)===wanted)||null;
 }
+function findLegendsFactionCatalogue(files,faction){
+ const wanted=normaliseBsdataName(faction);
+ return (files||[]).find(f=>f&&typeof f.path==="string"&&/\.cat$/i.test(f.path)&&/\[LEGENDS\]/i.test(f.path)&&bsdataMainFactionKey(f.path.replace(/\s*\[LEGENDS\]/i,""))===wanted)||null;
+}
 async function resolveBsdataCatalogue(faction){
  const pathInput=$("bsdataPath"),status=$("bsdataStatus");
  if(!faction){pathInput.value="";pathInput.placeholder="Select a faction above first";return}
@@ -13405,10 +13409,11 @@ async function resolveBsdataCatalogue(faction){
   }
   const files=(bsdataManifestCache.files||[]).filter(f=>f&&typeof f.path==="string"&&/\.cat$/i.test(f.path));
   const exact=findMainFactionCatalogue(files,faction);
+  const legends=findLegendsFactionCatalogue(files,faction);
   if(exact){
    pathInput.value=exact.path;
    pathInput.placeholder="Catalogue found";
-   status.textContent="Found main faction catalogue: "+exact.path+". Ready to fetch.";
+   status.textContent="Found main catalogue"+(legends?" and Legends catalogue":" (no Legends catalogue found)")+": "+exact.path+(legends?" · "+legends.path:"")+". Ready to fetch.";
   }else{
    pathInput.value="";
    pathInput.placeholder="No matching main catalogue found";
@@ -13431,12 +13436,15 @@ async function fetchBsdataCatalogue(){
   const response=await fetch(base+"/bundle?path="+encodeURIComponent(path));
   if(!response.ok)throw new Error("Worker returned HTTP "+response.status);
   const bundle=await response.json();
-  const parsed=parseBsdataBundle(bundle);
+  const parsed=parseBsdataBundle(bundle).map(u=>({...u,isLegend:false}));
+  const legendFile=findLegendsFactionCatalogue(bsdataManifestCache?.files||[],faction);let legends=[];
+  if(legendFile){const lr=await fetch(base+"/bundle?path="+encodeURIComponent(legendFile.path));if(!lr.ok)throw new Error("Legends catalogue request returned HTTP "+lr.status);const lb=await lr.json();legends=parseBsdataBundle(lb).map(u=>({...u,isLegend:true}));}
+  const names=new Set(parsed.map(u=>syncKey(u.name)));legends.forEach(u=>{if(!names.has(syncKey(u.name)))parsed.push(u)});
   if(!parsed.length)throw new Error("No selectable unit entries were found in this catalogue.");
-  window.bsdataPending={faction,units:parsed,path,files:bundle.fileCount};
-  status.textContent=`Parsed ${parsed.length} units from ${bundle.fileCount} linked XML files. Review the result, then confirm replacement. Reinforcement options and model sizes are read from BSData where available. Re-import this faction after updating the builder to refresh these fields.`;
+  window.bsdataPending={faction,units:parsed,path,legendsPath:legendFile?.path||"",files:bundle.fileCount,legendsCount:legends.length};
+  status.textContent=`Parsed ${parsed.length} entries, including ${legends.length} Legends entries. Review the result, then confirm replacement.`;
   let preview=$("bsdataPreview");if(!preview){preview=document.createElement("div");preview.id="bsdataPreview";preview.className="section";status.after(preview)}
-  preview.innerHTML=`<div class="sectionhead"><h3>BSData import preview</h3><span class="tag">${parsed.length} units</span></div><p class="notice">This replaces the selected faction's available-unit catalogue. Warscroll stats, weapon profiles, abilities and category keywords are imported when present. Unit sizes and advanced army-building restrictions are not inferred.</p><div class="preview-wrap"><table class="preview-table"><thead><tr><th>Unit</th><th>Points</th><th>Role</th><th>Reinforce</th><th>Models</th><th>Profiles</th></tr></thead><tbody>${parsed.map(u=>`<tr><td>${escapeHtml(u.name)}</td><td>${u.points}</td><td>${u.hero?"Hero":"Unit"}</td><td>${u.canReinforce?"Yes (×"+u.reinforcementMultiplier+")":"No"}</td><td>${u.size??"Not supplied"}</td><td>${(u.details.weapons||[]).length} weapons · ${(u.details.abilities||[]).length} abilities</td></tr>`).join("")}</tbody></table></div><div class="updater-actions"><button class="secondary" id="cancelBsdata">CANCEL</button><button class="primary" id="confirmBsdata">REPLACE FACTION CATALOGUE</button></div>`;
+  preview.innerHTML=`<div class="sectionhead"><h3>BSData import preview</h3><span class="tag">${parsed.length} units</span></div><p class="notice">This replaces the selected faction's available-unit catalogue. Warscroll stats, weapon profiles, abilities and category keywords are imported when present. Unit sizes and advanced army-building restrictions are not inferred.</p><div class="preview-wrap"><table class="preview-table"><thead><tr><th>Unit</th><th>Category</th><th>Points</th><th>Role</th><th>Reinforce</th><th>Models</th><th>Profiles</th></tr></thead><tbody>${parsed.map(u=>`<tr><td>${escapeHtml(u.name)}</td><td>${u.isLegend?"Legends":"Current"}</td><td>${u.points}</td><td>${u.hero?"Hero":"Unit"}</td><td>${u.canReinforce?"Yes (×"+u.reinforcementMultiplier+")":"No"}</td><td>${u.size??"Not supplied"}</td><td>${(u.details.weapons||[]).length} weapons · ${(u.details.abilities||[]).length} abilities</td></tr>`).join("")}</tbody></table></div><div class="updater-actions"><button class="secondary" id="cancelBsdata">CANCEL</button><button class="primary" id="confirmBsdata">REPLACE FACTION CATALOGUE</button></div>`;
   $("cancelBsdata").onclick=()=>{window.bsdataPending=null;preview.remove();status.textContent="Import cancelled."};
   $("confirmBsdata").onclick=async()=>{
    const pending=window.bsdataPending;if(!pending)return;
@@ -13446,7 +13454,7 @@ async function fetchBsdataCatalogue(){
    let replaced=[];try{replaced=await getArmyRecord("catalogueReplacements")||[]}catch(e){}
    if(!replaced.includes(pending.faction))replaced.push(pending.faction);
    try{await putArmyRecord("catalogueReplacements",replaced)}catch(e){}
-   status.textContent=`Saved ${pending.units.length} BSData units for ${pending.faction}.`;
+   status.textContent=`Saved ${pending.units.length} units for ${pending.faction}, including ${pending.legendsCount||0} Legends entries.`;
    preview.remove();window.bsdataPending=null;
    if(state.faction===pending.faction){renderAvailableUnits();renderRoster()}
   };
